@@ -10,7 +10,7 @@
 1. Download the project and install Node.js 22+, JDK 21, and Android Studio (SDK 35).
 2. Run:
    ```bash
-   npm install
+   bun install
    npm run android:sync
    ```
 3. Open the `android` folder in Android Studio and select **Build → Build Bundle(s) / APK(s) → Build APK(s)** (or run `cd android && ./gradlew assembleDebug`).

@@ -16,7 +16,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'npm'
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
 
       - name: Setup Java 21
         uses: actions/setup-java@v4
@@ -29,14 +33,14 @@ jobs:
 
       - name: Install dependencies and sync Android bundle
         run: |
-          npm ci
+          bun install
           npm run android:sync
 
       - name: Build Debug APK
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --no-daemon
 
       - name: Upload Nocturnal Asphalt APK
         uses: actions/upload-artifact@v4
