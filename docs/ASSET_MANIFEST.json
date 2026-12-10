@@ -1,0 +1,1007 @@
+{
+  "project": "NOCTURNAL ASPHALT",
+  "generatedAt": "2026-11-23T12:54:58.324Z",
+  "models": [
+    {
+      "id": "car_concept",
+      "name": "CarConcept",
+      "category": "hero_vehicle",
+      "path": "/assets/vehicles/hero/car_concept/CarConcept.glb",
+      "source": "KhronosGroup/glTF-Sample-Assets",
+      "sourceUrl": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept",
+      "creator": "Eric Chadwick / Darmstadt Graphics Group GmbH (base by Unity Fan)",
+      "license": "CC-BY 4.0",
+      "status": "acquired_validated_candidate",
+      "notes": "Includes Carmine Candy, Pearly Swirly, and Torched Graphite variants; clearcoat + transmission + separated wheels/interior/lights.",
+      "bytes": 11778688,
+      "triangles": 213347,
+      "vertices": 162766,
+      "meshes": 97,
+      "materials": [
+        "Mechanical",
+        "Glass",
+        "Interior 1",
+        "Floormat",
+        "Hardware",
+        "Interior 3 Carmine",
+        "Interior 2",
+        "Dashboard",
+        "License",
+        "Paint 2 Carmine",
+        "Paint 1 Carmine",
+        "Signallight",
+        "Brakelight",
+        "Headlight",
+        "Mirror",
+        "Brake",
+        "Disc",
+        "Tireside",
+        "Tiretread",
+        "Rim2",
+        "Rim1",
+        "Paint 1 Pearl",
+        "Paint 1 Graphite",
+        "Paint 2 Pearl",
+        "Paint 2 Graphite",
+        "Interior 3 Pearl",
+        "Interior 3 Graphite",
+        "Panel Sides"
+      ],
+      "extensions": [
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength",
+        "KHR_materials_iridescence",
+        "KHR_materials_transmission",
+        "KHR_materials_variants",
+        "KHR_texture_transform"
+      ],
+      "variants": [
+        "Carmine Candy",
+        "Pearly Swirly",
+        "Torched Graphite"
+      ]
+    },
+    {
+      "id": "car_scene_toivo",
+      "name": "Car Scene (Sports Coupe + Diorama)",
+      "category": "hero_vehicle",
+      "path": "/assets/vehicles/hero/car_scene_toivo/scene.gltf",
+      "source": "GitHub (Swastyy/gltf-car) / Sketchfab",
+      "sourceUrl": "https://sketchfab.com/3d-models/car-scene-b7b32eaca80d460c9338197e2c9d1408",
+      "creator": "toivo",
+      "license": "CC-BY 4.0",
+      "status": "acquired_requires_cleanup",
+      "notes": "Contains car meshes plus diorama wall/lantern props that must be hidden or stripped during asset transformation.",
+      "bytes": 119726,
+      "triangles": 56422,
+      "vertices": 48269,
+      "meshes": 47,
+      "materials": [
+        "body",
+        "rubber",
+        "glass",
+        "interior",
+        "number",
+        "wheels",
+        "chrome",
+        "lights",
+        "chest",
+        "shadow",
+        "lantern_wall_base_2",
+        "lantern_wall_base_1",
+        "lantern_wall_glass_1"
+      ],
+      "extensions": [],
+      "variants": []
+    },
+    {
+      "id": "police_car",
+      "name": "Police Car",
+      "category": "traffic_vehicle",
+      "path": "/assets/vehicles/traffic/police-car/model.gltf",
+      "source": "pmndrs/market-assets (Kenney)",
+      "sourceUrl": "https://github.com/pmndrs/market-assets/tree/main/files/models/police-car",
+      "creator": "Kenney",
+      "license": "CC0 1.0",
+      "status": "acquired_placeholder",
+      "notes": "Low-poly stylized placeholder; Draco compressed.",
+      "bytes": 38655,
+      "triangles": 2200,
+      "vertices": 5178,
+      "meshes": 6,
+      "materials": [
+        "paintWhite",
+        "plastic",
+        "_defaultMat",
+        "lightFront",
+        "lightBack",
+        "window",
+        "carTire",
+        "lightBlue",
+        "carTire.008",
+        "plastic.009"
+      ],
+      "extensions": [
+        "KHR_materials_transmission",
+        "KHR_draco_mesh_compression"
+      ],
+      "variants": []
+    },
+    {
+      "id": "taxi",
+      "name": "Taxi Sedan",
+      "category": "traffic_vehicle",
+      "path": "/assets/vehicles/traffic/taxi/model.gltf",
+      "source": "pmndrs/market-assets (Kenney)",
+      "sourceUrl": "https://github.com/pmndrs/market-assets/tree/main/files/models/taxi",
+      "creator": "Kenney",
+      "license": "CC0 1.0",
+      "status": "acquired_placeholder",
+      "notes": "Low-poly stylized placeholder; Draco compressed.",
+      "bytes": 31012,
+      "triangles": 1968,
+      "vertices": 4666,
+      "meshes": 5,
+      "materials": [
+        "plastic",
+        "paintYellow",
+        "lightFront",
+        "_defaultMat",
+        "window",
+        "lightBack",
+        "carTire.003",
+        "plastic.003"
+      ],
+      "extensions": [
+        "KHR_materials_transmission",
+        "KHR_draco_mesh_compression"
+      ],
+      "variants": []
+    },
+    {
+      "id": "truck",
+      "name": "Box Truck",
+      "category": "traffic_vehicle",
+      "path": "/assets/vehicles/traffic/truck/model.gltf",
+      "source": "pmndrs/market-assets (Kenney)",
+      "sourceUrl": "https://github.com/pmndrs/market-assets/tree/main/files/models/truck",
+      "creator": "Kenney",
+      "license": "CC0 1.0",
+      "status": "acquired_placeholder",
+      "notes": "Low-poly stylized placeholder; Draco compressed.",
+      "bytes": 19253,
+      "triangles": 1108,
+      "vertices": 2648,
+      "meshes": 2,
+      "materials": [
+        "plastic",
+        "paintGreen",
+        "lightFront",
+        "_defaultMat",
+        "window",
+        "lightBack",
+        "carTire.002",
+        "_defaultMat.002"
+      ],
+      "extensions": [
+        "KHR_materials_transmission",
+        "KHR_draco_mesh_compression"
+      ],
+      "variants": []
+    },
+    {
+      "id": "van",
+      "name": "Urban Van",
+      "category": "traffic_vehicle",
+      "path": "/assets/vehicles/traffic/van/model.gltf",
+      "source": "pmndrs/market-assets (Kenney)",
+      "sourceUrl": "https://github.com/pmndrs/market-assets/tree/main/files/models/van",
+      "creator": "Kenney",
+      "license": "CC0 1.0",
+      "status": "acquired_placeholder",
+      "notes": "Low-poly stylized placeholder; Draco compressed.",
+      "bytes": 19098,
+      "triangles": 1092,
+      "vertices": 2582,
+      "meshes": 2,
+      "materials": [
+        "plastic",
+        "paintBlue",
+        "lightFront",
+        "_defaultMat",
+        "lightBack",
+        "window",
+        "carTire"
+      ],
+      "extensions": [
+        "KHR_materials_transmission",
+        "KHR_draco_mesh_compression"
+      ],
+      "variants": []
+    },
+    {
+      "id": "race_car",
+      "name": "Traffic Coupe",
+      "category": "traffic_vehicle",
+      "path": "/assets/vehicles/traffic/race-car/model.gltf",
+      "source": "pmndrs/market-assets (Kenney)",
+      "sourceUrl": "https://github.com/pmndrs/market-assets/tree/main/files/models/race-car",
+      "creator": "Kenney",
+      "license": "CC0 1.0",
+      "status": "acquired_placeholder",
+      "notes": "Low-poly stylized placeholder; Draco compressed.",
+      "bytes": 31302,
+      "triangles": 1748,
+      "vertices": 4176,
+      "meshes": 5,
+      "materials": [
+        "paintRed",
+        "plastic",
+        "window",
+        "_defaultMat",
+        "carTire.014",
+        "plastic.015",
+        "paintYellow"
+      ],
+      "extensions": [
+        "KHR_draco_mesh_compression"
+      ],
+      "variants": []
+    },
+    {
+      "id": "modular_urban_apartments_facade",
+      "name": "Modular Urban Apartments Facade",
+      "category": "architecture_building",
+      "path": "/assets/architecture/buildings/modular_urban_apartments_facade/modular_urban_apartments_facade_1k.gltf",
+      "source": "Poly Haven",
+      "sourceUrl": "https://polyhaven.com/a/modular_urban_apartments_facade",
+      "creator": "James Ray Cock",
+      "license": "CC0 1.0",
+      "status": "acquired_requires_decimation",
+      "notes": "Rich recessed windows & architectural trim (270k tris raw; instance/LOD required for multi-block assembly).",
+      "bytes": 270799,
+      "triangles": 270045,
+      "vertices": 206921,
+      "meshes": 147,
+      "materials": [
+        "modular_urban_apartments_facade_objects",
+        "modular_urban_apartments_facade_glass",
+        "modular_urban_apartments_facade_trim_01",
+        "modular_urban_apartments_facade_trim_02",
+        "modular_urban_apartments_facade_plaster"
+      ],
+      "extensions": [],
+      "variants": []
+    },
+    {
+      "id": "modular_factory_facade",
+      "name": "Modular Factory Facade",
+      "category": "architecture_building",
+      "path": "/assets/architecture/buildings/modular_factory_facade/modular_factory_facade_1k.gltf",
+      "source": "Poly Haven",
+      "sourceUrl": "https://polyhaven.com/a/modular_factory_facade",
+      "creator": "James Ray Cock",
+      "license": "CC0 1.0",
+      "status": "acquired_requires_decimation",
+      "notes": "Brick & industrial garage/window facade (175k tris raw).",
+      "bytes": 372666,
+      "triangles": 175014,
+      "vertices": 165160,
+      "meshes": 192,
+      "materials": [
+        "modular_factory_facade_trim_01",
+        "modular_factory_facade_windows",
+        "modular_factory_facade_windows_glass",
+        "modular_factory_facade_garage",
+        "modular_factory_facade_brick",
+        "modular_factory_facade_brick_doors"
+      ],
+      "extensions": [],
+      "variants": []
+    },
+    {
+      "id": "modular_fire_escape",
+      "name": "Modular Fire Escape",
+      "category": "architecture_building",
+      "path": "/assets/architecture/buildings/modular_fire_escape/modular_fire_escape_1k.gltf",
+      "source": "Poly Haven",
+      "sourceUrl": "https://polyhaven.com/a/modular_fire_escape",
+      "creator": "Juniix",
+      "license": "CC0 1.0",
+      "status": "acquired_ready",
+      "notes": "11.3k tris steel fire escape kit.",
+      "bytes": 13672,
+      "triangles": 11322,
+      "vertices": 13982,
+      "meshes": 7,
+      "materials": [
+        "modular_fire_escape_01",
+        "modular_fire_escape_02",
+        "modular_fire_escape_01"
+      ],
+      "extensions": [],
+      "variants": []
+    },
+    {
+      "id": "exterior_aircon_unit",
+      "name": "Exterior Aircon Unit",
+      "category": "architecture_building",
+      "path": "/assets/architecture/buildings/exterior_aircon_unit/exterior_aircon_unit_1k.gltf",
+      "source": "Poly Haven",
+      "sourceUrl": "https://polyhaven.com/a/exterior_aircon_unit",
+      "creator": "Monsta3D",
+      "license": "CC0 1.0",
+      "status": "acquired_ready",
+      "notes": "Facade HVAC mounting prop.",
+      "bytes": 9634,
+      "triangles": 18986,
+      "vertices": 13682,
+      "meshes": 2,
+      "materials": [
+        "exterior_aircon_unit_01",
+        "exterior_aircon_unit_02",
+        "exterior_aircon_unit_rusted_01",
+        "exterior_aircon_unit_rusted_02"
+      ],
+      "extensions": [],
+      "variants": []
+    },
+    {
+      "id": "modular_airduct_circular_01",
+      "name": "Modular Circular Airduct",
+      "category": "architecture_building",
+      "path": "/assets/architecture/buildings/modular_airduct_circular_01/modular_airduct_circular_01_1k.gltf",
+      "source": "Poly Haven",
+      "sourceUrl": "https://polyhaven.com/a/modular_airduct_circular_01",
+      "creator": "Riley Queen",
+      "license": "CC0 1.0",
+      "status": "acquired_ready",
+      "notes": "Industrial rooftop/alley duct kit.",
+      "bytes": 26467,
+      "triangles": 14280,
+      "vertices": 12493,
+      "meshes": 16,
+      "materials": [
+        "modular_airduct_circular_01",
+        "modular_airduct_circular_01"
+      ],
+      "extensions": [],
+      "variants": []
+    },
+    {
+      "id": "house_3",
+      "name": "Compact Building Module",
+      "category": "architecture_building",
+      "path": "/assets/architecture/buildings/house-3/model.gltf",
+      "source": "pmndrs/market-assets",
+      "sourceUrl": "https://github.com/pmndrs/market-assets/tree/main/files/models/house-3",
+      "creator": "creativetrio",
+      "license": "CC0 1.0",
+      "status": "acquired_placeholder",
+      "notes": "Low-poly secondary silhouette blockout.",
+      "bytes": 10850,
+      "triangles": 580,
+      "vertices": 1352,
+      "meshes": 1,
+      "materials": [
+        "border.003",
+        "window.003",
+        "door.003",
+        "_defaultMat.003",
+        "roof.005"
+      ],
+      "extensions": [
+        "KHR_draco_mesh_compression"
+      ],
+      "variants": []
+    },
+    {
+      "id": "rollershutter_door",
+      "name": "Rollershutter Storefront Door",
+      "category": "architecture_storefront",
+      "path": "/assets/architecture/storefronts/rollershutter_door/rollershutter_door_1k.gltf",
+      "source": "Poly Haven",
+      "sourceUrl": "https://polyhaven.com/a/rollershutter_door",
+      "creator": "MP",
+      "license": "CC0 1.0",
+      "status": "acquired_ready",
+      "notes": "1.1k tris weathered shutter door with optional graffiti variant.",
+      "bytes": 5378,
+      "triangles": 1104,
+      "vertices": 1340,
+      "meshes": 2,
+      "materials": [
+        "rollershutter_door",
+        "rollershutter_door_graffiti"
+      ],
+      "extensions": [
+        "KHR_materials_specular",
+        "KHR_materials_ior"
+      ],
+      "variants": []
+    },
+    {
+      "id": "rollershutter_window_01",
+      "name": "Rollershutter Storefront Window",
+      "category": "architecture_storefront",
+      "path": "/assets/architecture/storefronts/rollershutter_window_01/rollershutter_window_01_1k.gltf",
+      "source": "Poly Haven",
+      "sourceUrl": "https://polyhaven.com/a/rollershutter_window_01",
+      "creator": "MP",
+      "license": "CC0 1.0",
+      "status": "acquired_ready",
+      "notes": "1.1k tris commercial storefront shutter window.",
+      "bytes": 4991,
+      "triangles": 1104,
+      "vertices": 1494,
+      "meshes": 2,
+      "materials": [
+        "rollershutter_window_01",
+        "rollershutter_window_01_graffiti"
+      ],
+      "extensions": [],
+      "variants": []
+    },
+    {
+      "id": "street_lamp_01",
+      "name": "Street Lamp 01",
+      "category": "street_furniture",
+      "path": "/assets/environment/street/street_lamp_01/street_lamp_01_1k.gltf",
+      "source": "Poly Haven",
+      "sourceUrl": "https://polyhaven.com/a/street_lamp_01",
+      "creator": "Josh Dean",
+      "license": "CC0 1.0",
+      "status": "acquired_ready",
+      "notes": "Includes separate metal, glass, and emissive bulb materials.",
+      "bytes": 6419,
+      "triangles": 30610,
+      "vertices": 17664,
+      "meshes": 1,
+      "materials": [
+        "street_lamp_01",
+        "street_lamp_01_glass",
+        "street_lamp_01_bulb"
+      ],
+      "extensions": [],
+      "variants": []
+    },
+    {
+      "id": "street_lamp_02",
+      "name": "Street Lamp 02",
+      "category": "street_furniture",
+      "path": "/assets/environment/street/street_lamp_02/street_lamp_02_1k.gltf",
+      "source": "Poly Haven",
+      "sourceUrl": "https://polyhaven.com/a/street_lamp_02",
+      "creator": "Josh Dean",
+      "license": "CC0 1.0",
+      "status": "acquired_ready",
+      "notes": "Secondary avenue street light style.",
+      "bytes": 6429,
+      "triangles": 20338,
+      "vertices": 12752,
+      "meshes": 1,
+      "materials": [
+        "street_lamp_02",
+        "street_lamp_02_glass",
+        "street_lamp_02_bulb"
+      ],
+      "extensions": [],
+      "variants": []
+    },
+    {
+      "id": "flood_lights",
+      "name": "Flood Lights",
+      "category": "street_furniture",
+      "path": "/assets/environment/street/flood_lights/flood_lights_1k.gltf",
+      "source": "Poly Haven",
+      "sourceUrl": "https://polyhaven.com/a/flood_lights",
+      "creator": "James Ray Cock",
+      "license": "CC0 1.0",
+      "status": "acquired_ready",
+      "notes": "Industrial work/bridge floodlight tower with emissive strength.",
+      "bytes": 110737,
+      "triangles": 76868,
+      "vertices": 78450,
+      "meshes": 60,
+      "materials": [
+        "flood_lights",
+        "flood_lights_glass"
+      ],
+      "extensions": [
+        "KHR_materials_emissive_strength"
+      ],
+      "variants": []
+    },
+    {
+      "id": "fire_hydrant",
+      "name": "Fire Hydrant",
+      "category": "street_furniture",
+      "path": "/assets/environment/street/fire_hydrant/fire_hydrant_1k.gltf",
+      "source": "Poly Haven",
+      "sourceUrl": "https://polyhaven.com/a/fire_hydrant",
+      "creator": "Gonçalo Felício",
+      "license": "CC0 1.0",
+      "status": "acquired_ready",
+      "notes": "Detailed curb prop (high poly — instance sparingly or LOD).",
+      "bytes": 20926,
+      "triangles": 86316,
+      "vertices": 52182,
+      "meshes": 10,
+      "materials": [
+        "fire_hydrant",
+        "fire_hydrant_aged"
+      ],
+      "extensions": [],
+      "variants": []
+    },
+    {
+      "id": "water_manhole_cover",
+      "name": "Water Manhole Cover",
+      "category": "street_furniture",
+      "path": "/assets/environment/street/water_manhole_cover/water_manhole_cover_1k.gltf",
+      "source": "Poly Haven",
+      "sourceUrl": "https://polyhaven.com/a/water_manhole_cover",
+      "creator": "Raunox",
+      "license": "CC0 1.0",
+      "status": "acquired_ready",
+      "notes": "Cast-iron road manhole detail.",
+      "bytes": 4253,
+      "triangles": 6301,
+      "vertices": 5141,
+      "meshes": 2,
+      "materials": [
+        "water_manhole_cover"
+      ],
+      "extensions": [],
+      "variants": []
+    },
+    {
+      "id": "utility_box_01",
+      "name": "Utility Box 01",
+      "category": "street_furniture",
+      "path": "/assets/environment/props/utility_box_01/utility_box_01_1k.gltf",
+      "source": "Poly Haven",
+      "sourceUrl": "https://polyhaven.com/a/utility_box_01",
+      "creator": "James Ray Cock",
+      "license": "CC0 1.0",
+      "status": "acquired_ready",
+      "notes": "4.4k tris sidewalk electrical cabinet.",
+      "bytes": 2766,
+      "triangles": 4404,
+      "vertices": 3629,
+      "meshes": 1,
+      "materials": [
+        "utility_box_01"
+      ],
+      "extensions": [],
+      "variants": []
+    },
+    {
+      "id": "metal_trash_can",
+      "name": "Metal Trash Can",
+      "category": "street_furniture",
+      "path": "/assets/environment/props/metal_trash_can/metal_trash_can_1k.gltf",
+      "source": "Poly Haven",
+      "sourceUrl": "https://polyhaven.com/a/metal_trash_can",
+      "creator": "GurJas Studios",
+      "license": "CC0 1.0",
+      "status": "acquired_ready",
+      "notes": "Rusted urban alley trash bin.",
+      "bytes": 15481,
+      "triangles": 13960,
+      "vertices": 9282,
+      "meshes": 8,
+      "materials": [
+        "metal_trash_can",
+        "metal_trash_can_rust",
+        "metal_trash_can_rust"
+      ],
+      "extensions": [],
+      "variants": []
+    },
+    {
+      "id": "security_camera_01",
+      "name": "Security Camera 01",
+      "category": "street_furniture",
+      "path": "/assets/environment/props/security_camera_01/security_camera_01_1k.gltf",
+      "source": "Poly Haven",
+      "sourceUrl": "https://polyhaven.com/a/security_camera_01",
+      "creator": "Alexander Otterbeck, Yann Kervran",
+      "license": "CC0 1.0",
+      "status": "acquired_ready",
+      "notes": "Facade-mounted CCTV camera.",
+      "bytes": 4743,
+      "triangles": 13571,
+      "vertices": 9544,
+      "meshes": 1,
+      "materials": [
+        "security_camera_01",
+        "security_camera_01_glass"
+      ],
+      "extensions": [],
+      "variants": []
+    },
+    {
+      "id": "korean_public_payphone_01",
+      "name": "Korean Public Payphone 01",
+      "category": "street_furniture",
+      "path": "/assets/environment/props/korean_public_payphone_01/korean_public_payphone_01_1k.gltf",
+      "source": "Poly Haven",
+      "sourceUrl": "https://polyhaven.com/a/korean_public_payphone_01",
+      "creator": "UM JOORIN",
+      "license": "CC0 1.0",
+      "status": "acquired_ready",
+      "notes": "Matches Asian-influenced night street district signage (Screenshot 2).",
+      "bytes": 2929,
+      "triangles": 48132,
+      "vertices": 142957,
+      "meshes": 1,
+      "materials": [
+        "korean_public_payphone_01"
+      ],
+      "extensions": [],
+      "variants": []
+    },
+    {
+      "id": "concrete_road_barrier",
+      "name": "Concrete Road Barrier",
+      "category": "highway_bridge",
+      "path": "/assets/environment/bridge/concrete_road_barrier/concrete_road_barrier_1k.gltf",
+      "source": "Poly Haven",
+      "sourceUrl": "https://polyhaven.com/a/concrete_road_barrier",
+      "creator": "Amal Kumar",
+      "license": "CC0 1.0",
+      "status": "acquired_ready",
+      "notes": "Photorealistic Jersey concrete road barrier.",
+      "bytes": 2868,
+      "triangles": 60928,
+      "vertices": 31514,
+      "meshes": 1,
+      "materials": [
+        "concrete_road_barrier"
+      ],
+      "extensions": [],
+      "variants": []
+    },
+    {
+      "id": "bridge_01",
+      "name": "Bridge 001",
+      "category": "highway_bridge",
+      "path": "/assets/environment/bridge/bridge-01/model.gltf",
+      "source": "pmndrs/market-assets",
+      "sourceUrl": "https://github.com/pmndrs/market-assets/tree/main/files/models/bridge-01",
+      "creator": "creativetrio",
+      "license": "CC0 1.0",
+      "status": "acquired_placeholder",
+      "notes": "3.2k tris bridge structure; upgrade candidate available on Sketchfab CC-BY.",
+      "bytes": 402571,
+      "triangles": 3198,
+      "vertices": 1716,
+      "meshes": 1,
+      "materials": [
+        "Base_Material"
+      ],
+      "extensions": [
+        "KHR_draco_mesh_compression"
+      ],
+      "variants": []
+    },
+    {
+      "id": "palm_detailed_long",
+      "name": "Coastal Palm Silhouette",
+      "category": "vegetation",
+      "path": "/assets/environment/vegetation/palm-detailed-long/model.gltf",
+      "source": "pmndrs/market-assets",
+      "sourceUrl": "https://github.com/pmndrs/market-assets/tree/main/files/models/palm-detailed-long",
+      "creator": "Market Assets",
+      "license": "CC0 1.0",
+      "status": "acquired_ready",
+      "notes": "488 tris lightweight coastal palm matching Reference Screenshot 5 skyline silhouettes.",
+      "bytes": 6852,
+      "triangles": 488,
+      "vertices": 1330,
+      "meshes": 2,
+      "materials": [
+        "wood.011",
+        "leaves.001"
+      ],
+      "extensions": [
+        "KHR_draco_mesh_compression"
+      ],
+      "variants": []
+    }
+  ],
+  "textures": [
+    {
+      "id": "Asphalt033",
+      "category": "asphalt",
+      "source": "ambientCG",
+      "sourceUrl": "https://ambientcg.com/view?id=Asphalt033",
+      "license": "CC0 1.0",
+      "resolution": "2048x2048",
+      "basePath": "/assets/textures/asphalt/Asphalt033",
+      "maps": [
+        "/assets/textures/asphalt/Asphalt033/Asphalt033_2K-JPG_AmbientOcclusion.jpg",
+        "/assets/textures/asphalt/Asphalt033/Asphalt033_2K-JPG_Color.jpg",
+        "/assets/textures/asphalt/Asphalt033/Asphalt033_2K-JPG_NormalDX.jpg",
+        "/assets/textures/asphalt/Asphalt033/Asphalt033_2K-JPG_NormalGL.jpg",
+        "/assets/textures/asphalt/Asphalt033/Asphalt033_2K-JPG_Roughness.jpg"
+      ]
+    },
+    {
+      "id": "Road012A",
+      "category": "asphalt",
+      "source": "ambientCG",
+      "sourceUrl": "https://ambientcg.com/view?id=Road012A",
+      "license": "CC0 1.0",
+      "resolution": "2048x2048",
+      "basePath": "/assets/textures/asphalt/Road012A",
+      "maps": [
+        "/assets/textures/asphalt/Road012A/Road012A_2K-JPG_AmbientOcclusion.jpg",
+        "/assets/textures/asphalt/Road012A/Road012A_2K-JPG_Color.jpg",
+        "/assets/textures/asphalt/Road012A/Road012A_2K-JPG_NormalDX.jpg",
+        "/assets/textures/asphalt/Road012A/Road012A_2K-JPG_NormalGL.jpg",
+        "/assets/textures/asphalt/Road012A/Road012A_2K-JPG_Roughness.jpg"
+      ]
+    },
+    {
+      "id": "asphalt_02",
+      "category": "asphalt",
+      "source": "Poly Haven",
+      "sourceUrl": "https://polyhaven.com/a/asphalt_02",
+      "license": "CC0 1.0",
+      "resolution": "2048x2048",
+      "basePath": "/assets/textures/asphalt/asphalt_02",
+      "maps": [
+        "/assets/textures/asphalt/asphalt_02/asphalt_02_arm_2k.jpg",
+        "/assets/textures/asphalt/asphalt_02/asphalt_02_diff_2k.jpg",
+        "/assets/textures/asphalt/asphalt_02/asphalt_02_disp_2k.jpg",
+        "/assets/textures/asphalt/asphalt_02/asphalt_02_nor_gl_2k.jpg",
+        "/assets/textures/asphalt/asphalt_02/asphalt_02_rough_2k.jpg"
+      ]
+    },
+    {
+      "id": "road_damaged",
+      "category": "asphalt",
+      "source": "Poly Haven",
+      "sourceUrl": "https://polyhaven.com/a/road_damaged",
+      "license": "CC0 1.0",
+      "resolution": "2048x2048",
+      "basePath": "/assets/textures/asphalt/road_damaged",
+      "maps": [
+        "/assets/textures/asphalt/road_damaged/road_damaged_arm_2k.jpg",
+        "/assets/textures/asphalt/road_damaged/road_damaged_diff_2k.jpg",
+        "/assets/textures/asphalt/road_damaged/road_damaged_disp_2k.jpg",
+        "/assets/textures/asphalt/road_damaged/road_damaged_nor_gl_2k.jpg",
+        "/assets/textures/asphalt/road_damaged/road_damaged_rough_2k.jpg"
+      ]
+    },
+    {
+      "id": "Concrete049",
+      "category": "concrete",
+      "source": "ambientCG",
+      "sourceUrl": "https://ambientcg.com/view?id=Concrete049",
+      "license": "CC0 1.0",
+      "resolution": "2048x2048",
+      "basePath": "/assets/textures/concrete/Concrete049",
+      "maps": [
+        "/assets/textures/concrete/Concrete049/Concrete049_2K-JPG_AmbientOcclusion.jpg",
+        "/assets/textures/concrete/Concrete049/Concrete049_2K-JPG_Color.jpg",
+        "/assets/textures/concrete/Concrete049/Concrete049_2K-JPG_NormalDX.jpg",
+        "/assets/textures/concrete/Concrete049/Concrete049_2K-JPG_NormalGL.jpg",
+        "/assets/textures/concrete/Concrete049/Concrete049_2K-JPG_Roughness.jpg"
+      ]
+    },
+    {
+      "id": "Bricks089",
+      "category": "concrete",
+      "source": "ambientCG",
+      "sourceUrl": "https://ambientcg.com/view?id=Bricks089",
+      "license": "CC0 1.0",
+      "resolution": "2048x2048",
+      "basePath": "/assets/textures/concrete/Bricks089",
+      "maps": [
+        "/assets/textures/concrete/Bricks089/Bricks089_2K-JPG_AmbientOcclusion.jpg",
+        "/assets/textures/concrete/Bricks089/Bricks089_2K-JPG_Color.jpg",
+        "/assets/textures/concrete/Bricks089/Bricks089_2K-JPG_NormalDX.jpg",
+        "/assets/textures/concrete/Bricks089/Bricks089_2K-JPG_NormalGL.jpg",
+        "/assets/textures/concrete/Bricks089/Bricks089_2K-JPG_Roughness.jpg"
+      ]
+    },
+    {
+      "id": "PavingStones153",
+      "category": "concrete",
+      "source": "ambientCG",
+      "sourceUrl": "https://ambientcg.com/view?id=PavingStones153",
+      "license": "CC0 1.0",
+      "resolution": "2048x2048",
+      "basePath": "/assets/textures/concrete/PavingStones153",
+      "maps": [
+        "/assets/textures/concrete/PavingStones153/PavingStones153_2K-JPG_AmbientOcclusion.jpg",
+        "/assets/textures/concrete/PavingStones153/PavingStones153_2K-JPG_Color.jpg",
+        "/assets/textures/concrete/PavingStones153/PavingStones153_2K-JPG_NormalDX.jpg",
+        "/assets/textures/concrete/PavingStones153/PavingStones153_2K-JPG_NormalGL.jpg",
+        "/assets/textures/concrete/PavingStones153/PavingStones153_2K-JPG_Roughness.jpg"
+      ]
+    },
+    {
+      "id": "square_concrete_pavers",
+      "category": "concrete",
+      "source": "Poly Haven",
+      "sourceUrl": "https://polyhaven.com/a/square_concrete_pavers",
+      "license": "CC0 1.0",
+      "resolution": "2048x2048",
+      "basePath": "/assets/textures/concrete/square_concrete_pavers",
+      "maps": [
+        "/assets/textures/concrete/square_concrete_pavers/square_concrete_pavers_arm_2k.jpg",
+        "/assets/textures/concrete/square_concrete_pavers/square_concrete_pavers_diff_2k.jpg",
+        "/assets/textures/concrete/square_concrete_pavers/square_concrete_pavers_disp_2k.jpg",
+        "/assets/textures/concrete/square_concrete_pavers/square_concrete_pavers_nor_gl_2k.jpg",
+        "/assets/textures/concrete/square_concrete_pavers/square_concrete_pavers_rough_2k.jpg"
+      ]
+    },
+    {
+      "id": "ribbed_concrete_wall",
+      "category": "concrete",
+      "source": "Poly Haven",
+      "sourceUrl": "https://polyhaven.com/a/ribbed_concrete_wall",
+      "license": "CC0 1.0",
+      "resolution": "2048x2048",
+      "basePath": "/assets/textures/concrete/ribbed_concrete_wall",
+      "maps": [
+        "/assets/textures/concrete/ribbed_concrete_wall/ribbed_concrete_wall_arm_2k.jpg",
+        "/assets/textures/concrete/ribbed_concrete_wall/ribbed_concrete_wall_diff_2k.jpg",
+        "/assets/textures/concrete/ribbed_concrete_wall/ribbed_concrete_wall_disp_2k.jpg",
+        "/assets/textures/concrete/ribbed_concrete_wall/ribbed_concrete_wall_nor_gl_2k.jpg",
+        "/assets/textures/concrete/ribbed_concrete_wall/ribbed_concrete_wall_rough_2k.jpg"
+      ]
+    },
+    {
+      "id": "Metal064",
+      "category": "metal",
+      "source": "ambientCG",
+      "sourceUrl": "https://ambientcg.com/view?id=Metal064",
+      "license": "CC0 1.0",
+      "resolution": "2048x2048",
+      "basePath": "/assets/textures/metal/Metal064",
+      "maps": [
+        "/assets/textures/metal/Metal064/Metal064_2K-JPG_Color.jpg",
+        "/assets/textures/metal/Metal064/Metal064_2K-JPG_Metalness.jpg",
+        "/assets/textures/metal/Metal064/Metal064_2K-JPG_NormalDX.jpg",
+        "/assets/textures/metal/Metal064/Metal064_2K-JPG_NormalGL.jpg",
+        "/assets/textures/metal/Metal064/Metal064_2K-JPG_Roughness.jpg"
+      ]
+    },
+    {
+      "id": "Facade009",
+      "category": "glass_facade",
+      "source": "ambientCG",
+      "sourceUrl": "https://ambientcg.com/view?id=Facade009",
+      "license": "CC0 1.0",
+      "resolution": "2048x2048",
+      "basePath": "/assets/textures/glass/Facade009",
+      "maps": [
+        "/assets/textures/glass/Facade009/Facade009_2K-JPG_Color.jpg",
+        "/assets/textures/glass/Facade009/Facade009_2K-JPG_Emission.jpg",
+        "/assets/textures/glass/Facade009/Facade009_2K-JPG_Metalness.jpg",
+        "/assets/textures/glass/Facade009/Facade009_2K-JPG_NormalDX.jpg",
+        "/assets/textures/glass/Facade009/Facade009_2K-JPG_NormalGL.jpg",
+        "/assets/textures/glass/Facade009/Facade009_2K-JPG_Roughness.jpg"
+      ]
+    },
+    {
+      "id": "Facade017",
+      "category": "glass_facade",
+      "source": "ambientCG",
+      "sourceUrl": "https://ambientcg.com/view?id=Facade017",
+      "license": "CC0 1.0",
+      "resolution": "2048x2048",
+      "basePath": "/assets/textures/glass/Facade017",
+      "maps": [
+        "/assets/textures/glass/Facade017/Facade017_2K-JPG_Color.jpg",
+        "/assets/textures/glass/Facade017/Facade017_2K-JPG_Emission.jpg",
+        "/assets/textures/glass/Facade017/Facade017_2K-JPG_NormalDX.jpg",
+        "/assets/textures/glass/Facade017/Facade017_2K-JPG_NormalGL.jpg",
+        "/assets/textures/glass/Facade017/Facade017_2K-JPG_Roughness.jpg"
+      ]
+    },
+    {
+      "id": "Leather037",
+      "category": "automotive",
+      "source": "ambientCG",
+      "sourceUrl": "https://ambientcg.com/view?id=Leather037",
+      "license": "CC0 1.0",
+      "resolution": "2048x2048",
+      "basePath": "/assets/textures/automotive/Leather037",
+      "maps": [
+        "/assets/textures/automotive/Leather037/Leather037_2K-JPG_Color.jpg",
+        "/assets/textures/automotive/Leather037/Leather037_2K-JPG_NormalDX.jpg",
+        "/assets/textures/automotive/Leather037/Leather037_2K-JPG_NormalGL.jpg",
+        "/assets/textures/automotive/Leather037/Leather037_2K-JPG_Roughness.jpg"
+      ]
+    },
+    {
+      "id": "Rubber004",
+      "category": "automotive",
+      "source": "ambientCG",
+      "sourceUrl": "https://ambientcg.com/view?id=Rubber004",
+      "license": "CC0 1.0",
+      "resolution": "1024x1024",
+      "basePath": "/assets/textures/automotive/Rubber004",
+      "maps": [
+        "/assets/textures/automotive/Rubber004/Rubber004_1K-JPG_Color.jpg",
+        "/assets/textures/automotive/Rubber004/Rubber004_1K-JPG_NormalDX.jpg",
+        "/assets/textures/automotive/Rubber004/Rubber004_1K-JPG_NormalGL.jpg",
+        "/assets/textures/automotive/Rubber004/Rubber004_1K-JPG_Roughness.jpg"
+      ]
+    }
+  ],
+  "hdris": [
+    {
+      "id": "shanghai_bund_2k",
+      "name": "Shanghai Bund (2K)",
+      "category": "urban_night",
+      "path": "/assets/hdri/urban/shanghai_bund_2k.hdr",
+      "source": "Poly Haven",
+      "sourceUrl": "https://polyhaven.com/a/shanghai_bund",
+      "license": "CC0 1.0",
+      "resolution": "2048x1024",
+      "bytes": 6467753
+    },
+    {
+      "id": "modern_buildings_night_2k",
+      "name": "Modern Buildings Night (2K)",
+      "category": "urban_night",
+      "path": "/assets/hdri/urban/modern_buildings_night_2k.hdr",
+      "source": "Poly Haven",
+      "sourceUrl": "https://polyhaven.com/a/modern_buildings_night",
+      "license": "CC0 1.0",
+      "resolution": "2048x1024",
+      "bytes": 6485327
+    },
+    {
+      "id": "zwinger_night_2k",
+      "name": "Zwinger Overcast Night (2K)",
+      "category": "storm_overcast",
+      "path": "/assets/hdri/storm/zwinger_night_2k.hdr",
+      "source": "Poly Haven",
+      "sourceUrl": "https://polyhaven.com/a/zwinger_night",
+      "license": "CC0 1.0",
+      "resolution": "2048x1024",
+      "bytes": 6630866
+    },
+    {
+      "id": "teufelsberg_roof_2k",
+      "name": "Teufelsberg Wet Overcast Roof (2K)",
+      "category": "storm_overcast",
+      "path": "/assets/hdri/storm/teufelsberg_roof_2k.hdr",
+      "source": "Poly Haven",
+      "sourceUrl": "https://polyhaven.com/a/teufelsberg_roof",
+      "license": "CC0 1.0",
+      "resolution": "2048x1024",
+      "bytes": 6553694
+    },
+    {
+      "id": "warm_restaurant_night_1k",
+      "name": "Warm Restaurant Interior Night (1K)",
+      "category": "architecture_interior",
+      "path": "/assets/architecture/interiors/warm_restaurant_night_1k.hdr",
+      "source": "Poly Haven",
+      "sourceUrl": "https://polyhaven.com/a/warm_restaurant_night",
+      "license": "CC0 1.0",
+      "resolution": "1024x512",
+      "bytes": 1454358
+    }
+  ],
+  "audio": [
+    {
+      "id": "procedural_storm_engine_audio",
+      "name": "Procedural Web Audio Engine, Rain, Tire Spray & Thunder",
+      "category": "audio",
+      "path": "src/game/AudioEngine.ts",
+      "source": "Internal Procedural Web Audio Synthesis",
+      "license": "Project Original",
+      "status": "active_procedural_no_external_files_needed"
+    }
+  ]
+}

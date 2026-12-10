@@ -1,0 +1,296 @@
+[
+  {
+    "label": "hero_coupe",
+    "outPath": "public/game-assets/vehicles/hero_coupe.glb",
+    "sourceTris": 213347,
+    "finalTris": 107244,
+    "drawNodes": 97,
+    "sizeMB": 3.45,
+    "dimensions": [
+      2.34,
+      1.15,
+      4.36
+    ],
+    "minY": 0
+  },
+  {
+    "label": "secondary_coupe",
+    "outPath": "public/game-assets/vehicles/secondary_coupe.glb",
+    "sourceTris": 56422,
+    "finalTris": 28655,
+    "drawNodes": 39,
+    "sizeMB": 3.62,
+    "dimensions": [
+      1.69,
+      1.69,
+      3.79
+    ],
+    "minY": 0
+  },
+  {
+    "label": "apartments_bay_storefront",
+    "outPath": "public/game-assets/architecture/apartments_bay_storefront.glb",
+    "sourceTris": 270045,
+    "finalTris": 25319,
+    "drawNodes": 4,
+    "sizeMB": 2.15,
+    "dimensions": [
+      9.71,
+      11.43,
+      0.67
+    ],
+    "minY": 0
+  },
+  {
+    "label": "apartments_bay_tall",
+    "outPath": "public/game-assets/architecture/apartments_bay_tall.glb",
+    "sourceTris": 270045,
+    "finalTris": 28458,
+    "drawNodes": 4,
+    "sizeMB": 2.2,
+    "dimensions": [
+      9,
+      14.4,
+      0.57
+    ],
+    "minY": 0
+  },
+  {
+    "label": "apartments_bay_corner",
+    "outPath": "public/game-assets/architecture/apartments_bay_corner.glb",
+    "sourceTris": 270045,
+    "finalTris": 20117,
+    "drawNodes": 4,
+    "sizeMB": 1.87,
+    "dimensions": [
+      6.33,
+      11.4,
+      3.33
+    ],
+    "minY": 0
+  },
+  {
+    "label": "factory_bay_industrial",
+    "outPath": "public/game-assets/architecture/factory_bay_industrial.glb",
+    "sourceTris": 175014,
+    "finalTris": 16929,
+    "drawNodes": 5,
+    "sizeMB": 2.52,
+    "dimensions": [
+      12,
+      10.92,
+      0.7
+    ],
+    "minY": -0.0002
+  },
+  {
+    "label": "fire_escape",
+    "outPath": "public/game-assets/architecture/fire_escape.glb",
+    "sourceTris": 11322,
+    "finalTris": 6086,
+    "drawNodes": 3,
+    "sizeMB": 0.64,
+    "dimensions": [
+      6.66,
+      9.76,
+      1.42
+    ],
+    "minY": 0
+  },
+  {
+    "label": "aircon_unit",
+    "outPath": "public/game-assets/architecture/aircon_unit.glb",
+    "sourceTris": 18986,
+    "finalTris": 3124,
+    "drawNodes": 1,
+    "sizeMB": 0.57,
+    "dimensions": [
+      0.8,
+      0.93,
+      0.37
+    ],
+    "minY": 0
+  },
+  {
+    "label": "airduct_run",
+    "outPath": "public/game-assets/architecture/airduct_run.glb",
+    "sourceTris": 14280,
+    "finalTris": 4040,
+    "drawNodes": 1,
+    "sizeMB": 0.27,
+    "dimensions": [
+      1.77,
+      1.26,
+      0.92
+    ],
+    "minY": 0
+  },
+  {
+    "label": "rollershutter_door",
+    "outPath": "public/game-assets/architecture/rollershutter_door.glb",
+    "sourceTris": 1104,
+    "finalTris": 469,
+    "drawNodes": 1,
+    "sizeMB": 0.2,
+    "dimensions": [
+      1.08,
+      2.4,
+      0.3
+    ],
+    "minY": 0
+  },
+  {
+    "label": "rollershutter_window",
+    "outPath": "public/game-assets/architecture/rollershutter_window.glb",
+    "sourceTris": 1104,
+    "finalTris": 469,
+    "drawNodes": 1,
+    "sizeMB": 0.2,
+    "dimensions": [
+      2.1,
+      1.85,
+      0.3
+    ],
+    "minY": 0
+  },
+  {
+    "label": "street_lamp_01",
+    "outPath": "public/game-assets/environment/street_lamp_01.glb",
+    "sourceTris": 30610,
+    "finalTris": 5083,
+    "drawNodes": 1,
+    "sizeMB": 0.25,
+    "dimensions": [
+      0.7,
+      3.87,
+      0.39
+    ],
+    "minY": 0
+  },
+  {
+    "label": "street_lamp_02",
+    "outPath": "public/game-assets/environment/street_lamp_02.glb",
+    "sourceTris": 20338,
+    "finalTris": 4043,
+    "drawNodes": 1,
+    "sizeMB": 0.24,
+    "dimensions": [
+      0.38,
+      1.67,
+      0.81
+    ],
+    "minY": 0
+  },
+  {
+    "label": "flood_lights",
+    "outPath": "public/game-assets/environment/flood_lights.glb",
+    "sourceTris": 76868,
+    "finalTris": 6485,
+    "drawNodes": 2,
+    "sizeMB": 0.73,
+    "dimensions": [
+      0.78,
+      1.79,
+      1.28
+    ],
+    "minY": 0
+  },
+  {
+    "label": "concrete_road_barrier",
+    "outPath": "public/game-assets/environment/concrete_road_barrier.glb",
+    "sourceTris": 60928,
+    "finalTris": 3046,
+    "drawNodes": 1,
+    "sizeMB": 0.29,
+    "dimensions": [
+      1.54,
+      0.83,
+      0.64
+    ],
+    "minY": 0
+  },
+  {
+    "label": "fire_hydrant",
+    "outPath": "public/game-assets/environment/fire_hydrant.glb",
+    "sourceTris": 86316,
+    "finalTris": 6282,
+    "drawNodes": 1,
+    "sizeMB": 0.32,
+    "dimensions": [
+      0.27,
+      0.8,
+      0.32
+    ],
+    "minY": 0
+  },
+  {
+    "label": "utility_box_01",
+    "outPath": "public/game-assets/environment/utility_box_01.glb",
+    "sourceTris": 4404,
+    "finalTris": 1761,
+    "drawNodes": 1,
+    "sizeMB": 0.24,
+    "dimensions": [
+      0.52,
+      1.12,
+      0.43
+    ],
+    "minY": 0
+  },
+  {
+    "label": "water_manhole_cover",
+    "outPath": "public/game-assets/environment/water_manhole_cover.glb",
+    "sourceTris": 6301,
+    "finalTris": 1862,
+    "drawNodes": 1,
+    "sizeMB": 0.29,
+    "dimensions": [
+      0.69,
+      0.07,
+      0.69
+    ],
+    "minY": 0
+  },
+  {
+    "label": "metal_trash_can",
+    "outPath": "public/game-assets/environment/metal_trash_can.glb",
+    "sourceTris": 13960,
+    "finalTris": 3302,
+    "drawNodes": 1,
+    "sizeMB": 0.32,
+    "dimensions": [
+      0.78,
+      0.91,
+      0.55
+    ],
+    "minY": 0
+  },
+  {
+    "label": "security_camera_01",
+    "outPath": "public/game-assets/environment/security_camera_01.glb",
+    "sourceTris": 13571,
+    "finalTris": 2443,
+    "drawNodes": 1,
+    "sizeMB": 0.23,
+    "dimensions": [
+      0.17,
+      0.28,
+      0.55
+    ],
+    "minY": 0
+  },
+  {
+    "label": "korean_payphone",
+    "outPath": "public/game-assets/environment/korean_payphone.glb",
+    "sourceTris": 48132,
+    "finalTris": 6256,
+    "drawNodes": 1,
+    "sizeMB": 0.62,
+    "dimensions": [
+      0.4,
+      0.74,
+      0.3
+    ],
+    "minY": 0
+  }
+]
