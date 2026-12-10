@@ -121,19 +121,19 @@ export const SettingsPanel: FC<SettingsPanelProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-30 flex items-center justify-center bg-[#04070c]/82 p-4 sm:p-6"
+      className="fixed inset-0 z-30 flex items-center justify-center bg-[#04070c]/82 p-2.5 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="settings-title"
       data-testid="settings-modal"
     >
-      <div className="w-full max-w-xl max-h-[90vh] flex flex-col bg-[#0b1019] border border-[#1f2c40] rounded-lg shadow-2xl overflow-hidden">
+      <div className="w-full max-w-xl max-h-[92vh] flex flex-col bg-[#0b1019] border border-[#1f2c40] rounded-lg shadow-2xl overflow-hidden">
         {/* Header + Tabs */}
-        <div className="px-6 pt-5 pb-4 border-b border-[#192334] shrink-0">
+        <div className="px-4 sm:px-6 pt-3.5 sm:pt-5 pb-3 sm:pb-4 border-b border-[#192334] shrink-0">
           <div className="flex items-center justify-between gap-4">
             <div>
-              <p className="text-xs uppercase tracking-[0.18em] text-[#7c8ea6]">Configuration</p>
-              <h2 id="settings-title" className="font-display text-2xl font-bold text-[#f1f5f9]">
+              <p className="text-[11px] uppercase tracking-[0.18em] text-[#7c8ea6]">Configuration</p>
+              <h2 id="settings-title" className="font-display text-xl sm:text-2xl font-bold text-[#f1f5f9]">
                 Settings & Diagnostics
               </h2>
             </div>
@@ -146,7 +146,7 @@ export const SettingsPanel: FC<SettingsPanelProps> = ({
             </button>
           </div>
 
-          <div className="mt-4 flex items-center gap-1 p-1 bg-[#070b12] border border-[#1a2436] rounded-md">
+          <div className="mt-3 sm:mt-4 flex items-center gap-1 p-1 bg-[#070b12] border border-[#1a2436] rounded-md overflow-x-auto">
             {tabs.map((tab) => {
               const active = settingsTab === tab.id;
               return (
@@ -155,7 +155,7 @@ export const SettingsPanel: FC<SettingsPanelProps> = ({
                   type="button"
                   data-settings-tab={tab.id}
                   onClick={() => setSettingsTab(tab.id)}
-                  className={`flex-1 py-2 px-3 text-xs font-medium rounded transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`flex-1 py-2 px-2.5 sm:px-3 text-xs font-medium rounded transition-colors cursor-pointer whitespace-nowrap ${
                     active
                       ? 'bg-[#1a2538] text-[#f1f5f9]'
                       : 'text-[#8a9bb3] hover:text-[#e2e8f0]'
@@ -169,7 +169,7 @@ export const SettingsPanel: FC<SettingsPanelProps> = ({
         </div>
 
         {/* Scrollable Content */}
-        <div className="p-6 overflow-y-auto space-y-5">
+        <div className="p-4 sm:p-6 overflow-y-auto space-y-5">
           {settingsTab === 'graphics' && (
             <>
               <div>

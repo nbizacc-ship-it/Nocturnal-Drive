@@ -12,6 +12,7 @@ import {
   PlayStationIllustration,
 } from './PlatformIllustrations';
 import { PWAInstallButton } from './PWAInstallButton';
+import { isRunningInCapacitorNative } from './usePWAInstall';
 
 interface TitleOverlayProps {
   onStart: () => void;
@@ -34,7 +35,12 @@ export const TitleOverlay: FC<TitleOverlayProps> = ({
   const gamepadNotice = useGameStore((s) => s.gamepadNotice);
   const updateSettings = useGameStore((s) => s.updateSettings);
 
-  const [step, setStep] = useState<TitleStep>('select');
+  const [step, setStep] = useState<TitleStep>(() =>
+    isRunningInCapacitorNative() ||
+    (settings.recommendedPlatform === 'phone' && settings.platform === 'phone')
+      ? 'confirm'
+      : 'select',
+  );
   const [focusedIndex, setFocusedIndex] = useState<number>(() =>
     Math.max(0, PLATFORM_ORDER.indexOf(settings.platform)),
   );

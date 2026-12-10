@@ -27,11 +27,10 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Install dependencies and build web bundle
+      - name: Install dependencies and sync Android bundle
         run: |
           npm ci
-          npm run build
-          npx cap sync android
+          npm run android:sync
 
       - name: Build Debug APK
         working-directory: android

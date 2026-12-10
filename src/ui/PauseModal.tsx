@@ -18,13 +18,13 @@ export const PauseModal: FC<PauseModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-20 flex items-center justify-center bg-[#04070c]/75 p-6"
+      className="fixed inset-0 z-20 flex items-center justify-center bg-[#04070c]/75 p-3 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="pause-title"
       data-testid="pause-modal"
     >
-      <div className="w-full max-w-sm bg-[#0b1019] border border-[#1f2c40] rounded-lg p-7 shadow-2xl">
+      <div className="w-full max-w-sm max-h-[92vh] overflow-y-auto bg-[#0b1019] border border-[#1f2c40] rounded-lg p-5 sm:p-7 shadow-2xl">
         <p className="text-xs uppercase tracking-[0.2em] text-[#7c8ea6] mb-1">
           Simulation Paused ·{' '}
           {platform === 'playstation'
@@ -33,11 +33,11 @@ export const PauseModal: FC<PauseModalProps> = ({
               ? 'Phone Touch'
               : 'PC Desktop'}
         </p>
-        <h2 id="pause-title" className="font-display text-3xl font-bold text-[#f1f5f9]">
+        <h2 id="pause-title" className="font-display text-2xl sm:text-3xl font-bold text-[#f1f5f9]">
           NOCTURNAL ASPHALT
         </h2>
 
-        <div className="mt-6 flex flex-col gap-2.5">
+        <div className="mt-4 sm:mt-6 flex flex-col gap-2 sm:gap-2.5">
           <button
             type="button"
             onClick={(e) => {
