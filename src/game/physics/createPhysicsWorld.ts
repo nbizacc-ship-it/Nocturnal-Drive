@@ -4,8 +4,7 @@ import { ROAD_CONFIG } from '../config';
 export interface PhysicsWorldContext {
   RAPIER: typeof RAPIER;
   world: RAPIER.World;
-  groundBody: RAPIER.RigidBody;
-  rebaseGround: (targetCenterZ: number) => void;
+  syncGroundToZ: (carZ: number) => void;
   dispose: () => void;
 }
 
@@ -15,11 +14,11 @@ export async function createPhysicsWorld(): Promise<PhysicsWorldContext> {
   const world = new RAPIER.World({ x: 0, y: -9.81, z: 0 });
   world.timestep = 1 / 60;
 
-  // Wide continuous ground road slab (3600m long) centered around play origin: top sits cleanly at y = 0.0
+  // Rolling ground road slab centered under active streaming window (top surface at y = 0.0)
   const roadHalfW = ROAD_CONFIG.width / 2 + 24;
-  const roadHalfL = 1800;
+  const roadHalfL = 720;
   const groundBody = world.createRigidBody(
-    RAPIER.RigidBodyDesc.fixed().setTranslation(0, -0.5, 0),
+    RAPIER.RigidBodyDesc.fixed().setTranslation(0, -0.5, -240),
   );
   world.createCollider(
     RAPIER.ColliderDesc.cuboid(roadHalfW, 0.5, roadHalfL).setFriction(0.95).setRestitution(0.05),
@@ -29,9 +28,8 @@ export async function createPhysicsWorld(): Promise<PhysicsWorldContext> {
   return {
     RAPIER,
     world,
-    groundBody,
-    rebaseGround(targetCenterZ: number) {
-      groundBody.setTranslation({ x: 0, y: -0.5, z: targetCenterZ }, true);
+    syncGroundToZ(carZ: number) {
+      groundBody.setTranslation({ x: 0, y: -0.5, z: carZ - 120 }, false);
     },
     dispose() {
       world.free();

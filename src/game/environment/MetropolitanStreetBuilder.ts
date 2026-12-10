@@ -14,8 +14,6 @@ import {
 } from './ModularBuildingFactory';
 import { createWetAsphaltSystem, type WetAsphaltSystem } from './WetAsphaltMaterial';
 
-export { buildStreamingMetropolitanWorld, type StreamingWorldEnvironment } from './WorldStreamer';
-
 export interface MetropolitanStreetEnvironment {
   group: THREE.Group;
   roadMesh: THREE.Mesh;

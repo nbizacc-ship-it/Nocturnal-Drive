@@ -11,6 +11,7 @@ import {
   PhoneIllustration,
   PlayStationIllustration,
 } from './PlatformIllustrations';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface TitleOverlayProps {
   onStart: () => void;
@@ -125,7 +126,7 @@ export const TitleOverlay: FC<TitleOverlayProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-10 pointer-events-none flex flex-col justify-between p-4 sm:p-6 md:p-8 overflow-y-auto"
+      className="fixed inset-0 z-10 pointer-events-none flex flex-col justify-between pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:p-6 md:p-8 overflow-y-auto"
       data-testid="title-overlay"
     >
       {/* Edge scrim preserves contrast while keeping hero coupe & wet tarmac visible */}
@@ -458,39 +459,41 @@ export const TitleOverlay: FC<TitleOverlayProps> = ({
             <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#94a3b8]">
               In-Car Stereo · YouTube Music Liked Mix
             </p>
-            {radio.ytUser && radio.ytHasToken ? (
+            {radio.authStatus === 'connected' && radio.userName ? (
               <p className="mt-0.5 text-xs text-[#e2e8f0] truncate">
-                <strong className="font-medium">{radio.ytUser.displayName}</strong>
+                <strong className="font-medium">{radio.userName}</strong>
                 {' · '}
                 <span className="text-[#fbbf24] font-mono-tabular">
-                  {radio.ytAuthLoading
-                    ? 'Loading liked mix...'
-                    : radio.ytTracks.length > 0
-                      ? `${radio.ytTracks.length} liked tracks ready`
-                      : radio.ytStatusText}
+                  {radio.tracks.length > 0
+                    ? `${radio.tracks.length} liked tracks ready`
+                    : 'No playable liked tracks found'}
                 </span>
               </p>
-            ) : radio.ytUser && !radio.ytHasToken ? (
+            ) : radio.authStatus === 'loading-tracks' ? (
+              <p className="mt-0.5 text-xs text-[#fbbf24] truncate">
+                Loading your YouTube Liked Music playlist…
+              </p>
+            ) : radio.authStatus === 'needs-token' && radio.userName ? (
               <p className="mt-0.5 text-xs text-[#cbd5e1] truncate">
-                Signed in as {radio.ytUser.displayName} — reconnect to load your Liked playlist.
+                Signed in as {radio.userName} — reconnect to load your Liked playlist.
               </p>
             ) : (
               <p className="mt-0.5 text-xs text-[#94a3b8]">
-                Connect Google to spin your Liked Music playlist in-car (no FM static).
+                Sign in with Google to play your Liked Music playlist in-car (no FM static).
               </p>
             )}
-            {radio.ytAuthError && (
-              <p className="mt-1 text-[11px] text-[#fb7185]">{radio.ytAuthError}</p>
+            {radio.error && (
+              <p className="mt-1 text-[11px] text-[#fb7185]">{radio.error}</p>
             )}
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            {(!radio.ytUser || !radio.ytHasToken) && (
+            {radio.authStatus !== 'connected' && radio.authStatus !== 'loading-tracks' && (
               <button
                 type="button"
-                disabled={radio.ytAuthLoading}
-                onClick={() => void radioController.connectYouTube()}
-                className="px-3 py-1.5 bg-white hover:bg-[#f1f5f9] disabled:opacity-60 text-[#0f172a] text-xs font-semibold rounded flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap"
+                disabled={radio.authStatus === 'signing-in'}
+                onClick={() => void radioController.signInAndLoad()}
+                className="px-3 py-1.5 bg-white hover:bg-[#f1f5f9] disabled:opacity-60 text-[#0f172a] text-xs font-semibold rounded flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
                   <path
@@ -511,19 +514,19 @@ export const TitleOverlay: FC<TitleOverlayProps> = ({
                   />
                 </svg>
                 <span>
-                  {radio.ytAuthLoading
+                  {radio.authStatus === 'signing-in'
                     ? 'Connecting...'
-                    : radio.ytUser
-                      ? 'Reconnect YouTube'
+                    : radio.userName
+                      ? 'Reconnect Google'
                       : 'Sign in with Google'}
                 </span>
               </button>
             )}
-            {radio.ytUser && (
+            {radio.userName && (
               <button
                 type="button"
-                onClick={() => void radioController.disconnectYouTube()}
-                className="px-2.5 py-1.5 bg-[#111927] hover:bg-[#1a263b] border border-[#243247] text-[#cbd5e1] text-xs font-medium rounded cursor-pointer whitespace-nowrap"
+                onClick={() => void radioController.signOut()}
+                className="px-2.5 py-1.5 bg-[#111927] hover:bg-[#1a263b] border border-[#243247] text-[#cbd5e1] text-xs font-medium rounded cursor-pointer whitespace-nowrap shrink-0"
               >
                 Sign out
               </button>
@@ -555,6 +558,8 @@ export const TitleOverlay: FC<TitleOverlayProps> = ({
           >
             Asset Gallery
           </a>
+
+          <PWAInstallButton />
 
           {zipReady && (
             <a

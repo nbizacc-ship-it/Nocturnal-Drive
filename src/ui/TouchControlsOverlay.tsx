@@ -109,7 +109,7 @@ export const TouchControlsOverlay: FC<TouchControlsOverlayProps> = ({ touchInput
       )}
 
       {/* Left Side: Continuous Virtual Steering Wheel or Analog Joystick */}
-      <div className="fixed bottom-5 left-3.5 sm:left-6 md:left-8 pointer-events-auto touch-none">
+      <div className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-[max(0.875rem,env(safe-area-inset-left))] sm:left-[max(1.5rem,env(safe-area-inset-left))] pointer-events-auto touch-none">
         <div
           ref={steerPadRef}
           role="slider"
@@ -148,7 +148,7 @@ export const TouchControlsOverlay: FC<TouchControlsOverlayProps> = ({ touchInput
       </div>
 
       {/* Right Side: Brake Pedal, Accelerator Pedal, Handbrake */}
-      <div className="fixed bottom-5 right-3.5 sm:right-6 md:right-8 pointer-events-auto touch-none flex items-end gap-2 sm:gap-3">
+      <div className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-[max(0.875rem,env(safe-area-inset-right))] sm:right-[max(1.5rem,env(safe-area-inset-right))] pointer-events-auto touch-none flex items-end gap-2 sm:gap-3">
         <button
           type="button"
           tabIndex={-1}

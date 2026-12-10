@@ -6,8 +6,7 @@ export interface VehicleVisualRig {
   chassisGroup: THREE.Group;
   headlightSpot: THREE.SpotLight;
   updateEnvironment: (renderer: THREE.WebGLRenderer, scene: THREE.Scene) => void;
-  setBrakeIntensity: (braking: boolean, reversing: boolean) => void;
-  setBrakeGlow: (heat01: number) => void;
+  setBrakeIntensity: (braking: boolean, reversing: boolean, brakeHeat?: number) => void;
   updateMotion: (
     forwardSpeed: number,
     steerInput: number,
@@ -51,13 +50,6 @@ function createContactShadowTexture(): THREE.CanvasTexture {
   return tex;
 }
 
-/**
- * Wraps the transformed `/game-assets/vehicles/hero_coupe.glb` model into a physically
- * articulated vehicle rig with:
- * - Layered automotive clearcoat paint & tinted glass fed by live CubeCamera city reflections
- * - Independent 4-wheel steering knuckles & rolling hubs (with non-spinning brake calipers)
- * - Calibrated dual xenon headlight projection + rear crimson brake glow + contact shadow disc
- */
 export function createVehicleVisual(
   heroCoupeTemplate: THREE.Group,
   isSoftwareGl = false,
@@ -72,7 +64,6 @@ export function createVehicleVisual(
   chassisGroup.add(coupeInstance);
   root.updateMatrixWorld(true);
 
-  // Dynamic CubeCamera capturing real surrounding city neon, streetlights, HDRI & storm flashes
   const cubeRenderTarget = new THREE.WebGLCubeRenderTarget(isSoftwareGl ? 64 : 256, {
     generateMipmaps: true,
     minFilter: THREE.LinearMipmapLinearFilter,
@@ -88,8 +79,6 @@ export function createVehicleVisual(
   });
   disposables.push(heroHandle);
 
-  // Bind live CubeCamera reflection texture onto bodywork paint & glazing on hardware GPUs;
-  // on SwiftShader software WebGL, let materials sample the loaded modern_buildings_night_2k.hdr PMREM directly.
   if (!isSoftwareGl) {
     const applyCubeEnv = (meshes: THREE.Mesh[]) => {
       for (const m of meshes) {
@@ -117,7 +106,6 @@ export function createVehicleVisual(
     });
   }
 
-  // Detach the 4 wheel assemblies from the chassis so each wheel can spin, steer, and track suspension drop
   const wheelEntries = [
     { node: heroHandle.wheelNodes.frontLeft, isFront: true },
     { node: heroHandle.wheelNodes.frontRight, isFront: true },
@@ -145,7 +133,6 @@ export function createVehicleVisual(
     root.add(knuckle);
     knuckle.updateMatrixWorld(true);
 
-    // Move stationary brake calipers directly onto the knuckle before moving the spinning wheel node
     const brakePads: THREE.Object3D[] = [];
     entry.node.traverse((child) => {
       if (child !== entry.node && /BrakePad/i.test(child.name)) {
@@ -170,19 +157,16 @@ export function createVehicleVisual(
     });
   }
 
-  // Forward xenon headlight SpotLight beam onto wet tarmac ahead (-Z forward)
-  const headlightSpot = new THREE.SpotLight(0xd9e9ff, 19, 94, Math.PI / 4.6, 0.62, 1.45);
+  const headlightSpot = new THREE.SpotLight(0xd9e9ff, 15, 84, Math.PI / 4.8, 0.65, 1.5);
   headlightSpot.position.set(0, 0.56, -2.14);
-  headlightSpot.target.position.set(0, -0.35, -36);
+  headlightSpot.target.position.set(0, -0.35, -34);
   chassisGroup.add(headlightSpot);
   chassisGroup.add(headlightSpot.target);
 
-  // Subtle rear crimson brake ground glow light (+Z rear)
-  const tailGlowLight = new THREE.PointLight(0xff102c, 2.3, 7.2, 1.65);
+  const tailGlowLight = new THREE.PointLight(0xff1430, 1.9, 6.4, 1.75);
   tailGlowLight.position.set(0, 0.56, 2.38);
   chassisGroup.add(tailGlowLight);
 
-  // Grounded contact shadow disc beneath tires & sills
   const shadowTex = createContactShadowTexture();
   const shadowGeo = new THREE.PlaneGeometry(2.85, 5.15);
   const shadowMat = new THREE.MeshBasicMaterial({
@@ -208,12 +192,9 @@ export function createVehicleVisual(
       cubeCamera.update(renderer, scene);
       root.visible = prevVis;
     },
-    setBrakeIntensity(braking: boolean, reversing: boolean) {
-      heroHandle.setBrakeIntensity(braking, reversing);
-      tailGlowLight.intensity = braking ? 5.0 : 2.3;
-    },
-    setBrakeGlow(heat01: number) {
-      heroHandle.setBrakeGlow(heat01);
+    setBrakeIntensity(braking: boolean, reversing: boolean, brakeHeat = 0) {
+      heroHandle.setBrakeIntensity(braking, reversing, brakeHeat);
+      tailGlowLight.intensity = braking ? 4.0 : 1.85;
     },
     updateMotion(forwardSpeed, steerInput, accelPitch, rollAngle, dt, wheelDrops) {
       const targetSteerAngle = -steerInput * 0.42;

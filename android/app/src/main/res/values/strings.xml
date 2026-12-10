@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Nocturnal Asphalt</string>
+    <string name="title_activity_main">Nocturnal Asphalt</string>
+    <string name="package_name">com.nocturnalasphalt.app</string>
+    <string name="custom_url_scheme">com.nocturnalasphalt.app</string>
+</resources>

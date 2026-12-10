@@ -1,0 +1,23 @@
+{
+  "appId": "com.nocturnalasphalt.app",
+  "appName": "Nocturnal Asphalt",
+  "webDir": "dist",
+  "backgroundColor": "#070b12",
+  "server": {
+    "androidScheme": "https",
+    "allowNavigation": [
+      "accounts.google.com",
+      "*.google.com",
+      "*.googleapis.com",
+      "www.youtube.com",
+      "music.youtube.com",
+      "*.googlevideo.com"
+    ]
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false,
+    "backgroundColor": "#070b12"
+  }
+}

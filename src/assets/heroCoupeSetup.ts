@@ -18,8 +18,7 @@ export interface HeroCoupeEnhancementHandle {
     rearRight: THREE.Object3D | null;
   };
   setPaintPreset: (presetId: AutomotivePaintPreset['id']) => void;
-  setBrakeIntensity: (braking: boolean, reversing?: boolean) => void;
-  setBrakeGlow: (heat01: number) => void;
+  setBrakeIntensity: (braking: boolean, reversing?: boolean, brakeHeat?: number) => void;
   dispose: () => void;
 }
 
@@ -31,11 +30,8 @@ export interface HeroCoupeSetupOptions {
 }
 
 /**
- * Enhances a loaded `hero_coupe.glb` (or `CarConcept.glb`) scene graph with:
- * - Layered dielectric-metallic flake basecoat + glossy wet clearcoat
- * - Tinted automotive glass, brushed/machined forged rims, satin tire rubber
- * - Calibrated HDR emissive headlight / taillight / signal / glowing brake rotor clusters
- * - Runtime handles for paint preset swaps, brake lights, and brake heat glow
+ * Enhances a loaded `hero_coupe.glb` scene graph with layered clearcoat paint,
+ * automotive glass, calibrated HDR LED headlights/taillights, and glowing brake rotors.
  */
 export function enhanceHeroCoupeScene(
   root: THREE.Object3D,
@@ -64,25 +60,25 @@ export function enhanceHeroCoupeScene(
   const glassMat = createTintedAutomotiveGlassMaterial();
   const headlightMat = new THREE.MeshStandardMaterial({
     name: 'HeroHeadlightLED',
-    color: 0xe6f2ff,
+    color: 0xdbeeff,
     emissive: 0xdbeeff,
-    emissiveIntensity: 3.5,
-    roughness: 0.1,
+    emissiveIntensity: 3.1,
+    roughness: 0.12,
     metalness: 0.1,
   });
   const brakelightMat = new THREE.MeshStandardMaterial({
     name: 'HeroBrakelightLED',
-    color: 0x450309,
-    emissive: 0xff1026,
-    emissiveIntensity: 2.7,
-    roughness: 0.12,
+    color: 0x3b0308,
+    emissive: 0xff1628,
+    emissiveIntensity: 2.3,
+    roughness: 0.14,
     metalness: 0.08,
   });
   const signalMat = new THREE.MeshStandardMaterial({
     name: 'HeroSignallightLED',
     color: 0x402004,
     emissive: 0xff8a14,
-    emissiveIntensity: 1.5,
+    emissiveIntensity: 1.4,
     roughness: 0.18,
   });
   const licenseMat = new THREE.MeshStandardMaterial({
@@ -91,8 +87,8 @@ export function enhanceHeroCoupeScene(
     metalness: 0.65,
     roughness: 0.34,
   });
+  const brakeRotorMats: THREE.MeshStandardMaterial[] = [];
 
-  const brakeMats: THREE.MeshStandardMaterial[] = [];
   disposables.push(paint1Mat, paint2Mat, glassMat, headlightMat, brakelightMat, signalMat, licenseMat);
 
   const paintMeshes: THREE.Mesh[] = [];
@@ -133,16 +129,16 @@ export function enhanceHeroCoupeScene(
         } else if (n === 'Tireside' || n === 'Tiretread') {
           mat.metalness = 0.02;
           mat.roughness = 0.84;
-        } else if (n === 'Brake') {
-          const clonedBrake = mat.clone();
-          clonedBrake.color.setHex(0xb81424);
-          clonedBrake.metalness = 0.55;
-          clonedBrake.roughness = 0.28;
-          clonedBrake.emissive.setHex(0xff3408);
-          clonedBrake.emissiveIntensity = 0;
-          brakeMats.push(clonedBrake);
-          disposables.push(clonedBrake);
-          return clonedBrake;
+        } else if (n === 'Brake' || /Brake|Rotor|Disc/i.test(n)) {
+          const rotorMat = mat.clone();
+          rotorMat.color.setHex(0xb81424);
+          rotorMat.metalness = 0.52;
+          rotorMat.roughness = 0.28;
+          rotorMat.emissive.setHex(0xff3b0a);
+          rotorMat.emissiveIntensity = 0;
+          brakeRotorMats.push(rotorMat);
+          disposables.push(rotorMat);
+          return rotorMat;
         }
       }
       return mat;
@@ -179,15 +175,12 @@ export function enhanceHeroCoupeScene(
       paint2Mat.roughness = Math.min(0.38, next.roughness + 0.06);
       paint2Mat.specularColor.setHex(next.specularColorHex);
     },
-    setBrakeIntensity(braking, reversing = false) {
-      brakelightMat.emissiveIntensity = braking ? 5.6 : 2.7;
-      headlightMat.emissiveIntensity = reversing ? 2.6 : 3.5;
-    },
-    setBrakeGlow(heat01) {
-      const clamped = Math.max(0, Math.min(1, heat01));
-      const glow = clamped * clamped * 2.8;
-      for (const bm of brakeMats) {
-        bm.emissiveIntensity = glow;
+    setBrakeIntensity(braking, reversing = false, brakeHeat = 0) {
+      brakelightMat.emissiveIntensity = braking ? 4.6 : 2.3;
+      headlightMat.emissiveIntensity = reversing ? 2.4 : 3.1;
+      const heatGlow = Math.max(0, Math.min(1, brakeHeat)) * 3.8;
+      for (const rotor of brakeRotorMats) {
+        rotor.emissiveIntensity = heatGlow;
       }
     },
     dispose() {

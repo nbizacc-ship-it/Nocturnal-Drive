@@ -1,6 +1,5 @@
 import { create } from 'zustand';
-import type { LikedTrack } from '../audio/youtubeApi';
-import type { YouTubeAuthSession } from '../audio/youtubeAuth';
+import type { YouTubeRadioTrack } from '../audio/youtubeApi';
 import type { CameraMode, QualityPreset } from './config';
 import type {
   ConnectedGamepadInfo,
@@ -34,6 +33,7 @@ export interface GameSettings {
   windshieldWipers: boolean;
   radioPower: boolean;
   radioVolume: number; // 0..100
+  audioEnabled: boolean;
   carAudioVolume: number; // 0..100
   platform: InputPlatform;
   recommendedPlatform: InputPlatform;
@@ -55,19 +55,32 @@ export interface HudSnapshot {
   driftFactor: number;
 }
 
+export type RadioAuthStatus =
+  | 'signed-out'
+  | 'signing-in'
+  | 'loading-tracks'
+  | 'connected'
+  | 'needs-token'
+  | 'error';
+
+export type RadioPlaybackState =
+  | 'idle'
+  | 'loading'
+  | 'buffering'
+  | 'playing'
+  | 'paused'
+  | 'error';
+
 export interface RadioSnapshot {
-  ytUser: YouTubeAuthSession | null;
-  ytHasToken: boolean;
-  ytAuthLoading: boolean;
-  ytAuthError: string | null;
-  ytTracks: LikedTrack[];
-  ytQueueIndices: number[];
-  ytQueuePos: number;
-  ytCurrentIndex: number;
-  ytPlaying: boolean;
-  ytShuffle: boolean;
-  ytDeckReady: boolean;
-  ytStatusText: string;
+  authStatus: RadioAuthStatus;
+  userName: string | null;
+  userEmail: string | null;
+  tracks: YouTubeRadioTrack[];
+  currentIndex: number;
+  powerOn: boolean;
+  shuffle: boolean;
+  playbackState: RadioPlaybackState;
+  error: string | null;
 }
 
 export interface FrameStatsSnapshot {
@@ -119,6 +132,7 @@ const INITIAL_STORED: StoredPreferences = loadStoredPreferences({
   windshieldWipers: true,
   radioPower: true,
   radioVolume: 72,
+  audioEnabled: true,
   carAudioVolume: 75,
   keyboardBindings: DEFAULT_KEYBOARD_BINDINGS,
   gamepadBindings: DEFAULT_GAMEPAD_BINDINGS,
@@ -133,6 +147,7 @@ const DEFAULT_SETTINGS: GameSettings = {
   windshieldWipers: INITIAL_STORED.windshieldWipers,
   radioPower: INITIAL_STORED.radioPower,
   radioVolume: INITIAL_STORED.radioVolume,
+  audioEnabled: INITIAL_STORED.audioEnabled,
   carAudioVolume: INITIAL_STORED.carAudioVolume,
   platform: INITIAL_STORED.platformSelected ?? recommendedInitial,
   recommendedPlatform: recommendedInitial,
@@ -159,6 +174,7 @@ function persistFromSettings(settings: GameSettings, hasExplicitQuality: boolean
     windshieldWipers: settings.windshieldWipers,
     radioPower: settings.radioPower,
     radioVolume: settings.radioVolume,
+    audioEnabled: settings.audioEnabled,
     carAudioVolume: settings.carAudioVolume,
     keyboardBindings: settings.keyboardBindings,
     gamepadBindings: settings.gamepadBindings,
@@ -170,24 +186,21 @@ const DEFAULT_HUD: HudSnapshot = {
   gear: 'N',
   distanceMeters: 0,
   isBraking: false,
-  districtLabel: 'MIDTOWN NEON CORRIDOR',
+  districtLabel: 'Downtown Commercial',
   circuitKm: 0,
   driftFactor: 0,
 };
 
 const DEFAULT_RADIO: RadioSnapshot = {
-  ytUser: null,
-  ytHasToken: false,
-  ytAuthLoading: false,
-  ytAuthError: null,
-  ytTracks: [],
-  ytQueueIndices: [],
-  ytQueuePos: 0,
-  ytCurrentIndex: 0,
-  ytPlaying: false,
-  ytShuffle: false,
-  ytDeckReady: false,
-  ytStatusText: 'SIGN IN FOR LIKED MIX',
+  authStatus: 'signed-out',
+  userName: null,
+  userEmail: null,
+  tracks: [],
+  currentIndex: 0,
+  powerOn: INITIAL_STORED.radioPower,
+  shuffle: false,
+  playbackState: 'idle',
+  error: null,
 };
 
 export const useGameStore = create<GameStoreState>((set) => ({

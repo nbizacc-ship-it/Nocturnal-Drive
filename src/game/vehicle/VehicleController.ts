@@ -21,7 +21,9 @@ export interface VehicleTelemetry {
   steerSmoothed: number;
   accelLoad: number;
   driftFactor: number;
+  brakeHeat: number;
   inPuddle: boolean;
+  throttle: number;
 }
 
 const _quat = new THREE.Quaternion();
@@ -31,7 +33,6 @@ const _vel = new THREE.Vector3();
 const _euler = new THREE.Euler(0, 0, 0, 'YXZ');
 const _rayOrigin = new THREE.Vector3();
 
-// Equilibrium chassis COM height when 4 raycast springs balance 9.81 m/s² gravity
 const EQUILIBRIUM_COMPRESSION = 9.81 / VEHICLE_CONFIG.suspensionStiffness;
 const EQUILIBRIUM_HIT_OFFSET = Math.max(
   0.04,
@@ -58,13 +59,12 @@ export class VehicleController {
   private distanceMeters = 0;
   private lastPosX: number = VEHICLE_CONFIG.spawnPosition.x;
   private lastPosZ: number = VEHICLE_CONFIG.spawnPosition.z;
-  private totalRebasedDeltaZ = 0;
   private currentForwardSpeed = 0;
   private isBraking = false;
   private currentThrottle = 0;
   private driftFactor = 0;
-  private inPuddle = false;
   private brakeHeat = 0;
+  private inPuddle = false;
   private wheelCompressions: [number, number, number, number] = [
     EQUILIBRIUM_COMPRESSION,
     EQUILIBRIUM_COMPRESSION,
@@ -104,7 +104,12 @@ export class VehicleController {
     this.syncVisual(0);
   }
 
-  public stepPhysics(input: VehicleControlInput, dt: number, rainIntensity = 0.75): void {
+  public stepPhysics(
+    input: VehicleControlInput,
+    dt: number,
+    rainIntensity = 0.75,
+    worldOriginZ = 0,
+  ): void {
     const p = this.body.translation();
     const q = this.body.rotation();
     _quat.set(q.x, q.y, q.z, q.w);
@@ -115,7 +120,6 @@ export class VehicleController {
     const rawVel = this.body.linvel();
     _vel.set(rawVel.x, rawVel.y, rawVel.z);
 
-    // 4-corner Rapier raycast suspension probes
     const maxRayDist = VEHICLE_CONFIG.suspensionRestLength + VEHICLE_CONFIG.wheelRadius + 0.15;
     let totalSpringAccel = 0;
     let groundedCount = 0;
@@ -156,11 +160,10 @@ export class VehicleController {
     const avgSpringAccel = totalSpringAccel / 4;
     const groundedGrip = groundedCount > 0 ? Math.max(0.45, groundedCount / 4) : 0.12;
 
-    // Sample world-consistent wet-road & puddle traction loss
-    const stableWorldZ = p.z - this.totalRebasedDeltaZ;
+    const worldZ = p.z - worldOriginZ;
     const puddleFactor =
-      Math.sin(p.x * 0.28 + stableWorldZ * 0.14) * Math.cos(stableWorldZ * 0.08 - p.x * 0.15);
-    this.inPuddle = puddleFactor > 0.32 && rainIntensity > 0.12;
+      Math.sin(p.x * 0.28 + worldZ * 0.14) * Math.cos(worldZ * 0.08 - p.x * 0.15);
+    this.inPuddle = puddleFactor > 0.32;
     const wetGrip = computeWetTractionMultiplier(rainIntensity, this.inPuddle);
 
     const forwardSpeed = _vel.dot(_forward);
@@ -183,12 +186,15 @@ export class VehicleController {
 
     this.currentForwardSpeed = step.nextForwardSpeed;
     this.isBraking = step.isBrakingLights;
-    this.driftFactor = expDamp(this.driftFactor, step.driftFactor, 12, dt);
+    this.driftFactor = step.driftFactor;
 
-    // Accumulate and cool brake rotor thermal glow during heavy stops at speed
-    const speedAbs = Math.abs(step.nextForwardSpeed);
-    const heating = step.isBrakingLights && speedAbs > 7.5 ? Math.min(1, speedAbs / 32) : 0;
-    this.brakeHeat = expDamp(this.brakeHeat, heating, heating > this.brakeHeat ? 2.6 : 0.75, dt);
+    // Accumulate thermal rotor glow under heavy deceleration from speed
+    if (step.isBrakingLights && Math.abs(forwardSpeed) > 6) {
+      const heatRate = (0.45 + Math.min(1, Math.abs(forwardSpeed) / 36) * 0.9) * dt;
+      this.brakeHeat = Math.min(1, this.brakeHeat + heatRate);
+    } else {
+      this.brakeHeat = Math.max(0, this.brakeHeat - (0.35 + Math.abs(forwardSpeed) * 0.015) * dt);
+    }
 
     const nextVx = _forward.x * step.nextForwardSpeed + _right.x * step.nextLateralSpeed;
     const nextVz = _forward.z * step.nextForwardSpeed + _right.z * step.nextLateralSpeed;
@@ -213,8 +219,7 @@ export class VehicleController {
     this.bodyPitch = expDamp(this.bodyPitch, targetPitch, 9, dt);
     this.bodyRoll = expDamp(this.bodyRoll, targetRoll, 9, dt);
 
-    this.visual.setBrakeIntensity(step.isBrakingLights, step.isReversing);
-    this.visual.setBrakeGlow(this.brakeHeat);
+    this.visual.setBrakeIntensity(step.isBrakingLights, step.isReversing, this.brakeHeat);
   }
 
   public syncVisual(dt: number): void {
@@ -225,7 +230,7 @@ export class VehicleController {
     this.visual.root.quaternion.set(q.x, q.y, q.z, q.w);
 
     const stepDist = Math.hypot(p.x - this.lastPosX, p.z - this.lastPosZ);
-    if (stepDist < 12) {
+    if (stepDist < 10) {
       this.distanceMeters += stepDist;
     }
     this.lastPosX = p.x;
@@ -242,7 +247,6 @@ export class VehicleController {
   }
 
   public rebase(deltaZ: number): void {
-    this.totalRebasedDeltaZ += deltaZ;
     const p = this.body.translation();
     this.body.setTranslation({ x: p.x, y: p.y, z: p.z + deltaZ }, true);
     this.lastPosZ += deltaZ;
@@ -250,7 +254,6 @@ export class VehicleController {
   }
 
   public reset(): void {
-    this.totalRebasedDeltaZ = 0;
     this.body.setTranslation({ x: this.spawn.x, y: EQUILIBRIUM_BODY_Y, z: this.spawn.z }, true);
     _euler.set(0, VEHICLE_CONFIG.spawnYaw, 0);
     _quat.setFromEuler(_euler);
@@ -264,8 +267,8 @@ export class VehicleController {
     this.bodyPitch = 0;
     this.bodyRoll = 0;
     this.driftFactor = 0;
-    this.inPuddle = false;
     this.brakeHeat = 0;
+    this.inPuddle = false;
     this.wheelCompressions = [
       EQUILIBRIUM_COMPRESSION,
       EQUILIBRIUM_COMPRESSION,
@@ -277,8 +280,7 @@ export class VehicleController {
     this.lastPosX = this.spawn.x;
     this.lastPosZ = this.spawn.z;
     this.isBraking = false;
-    this.visual.setBrakeIntensity(false, false);
-    this.visual.setBrakeGlow(0);
+    this.visual.setBrakeIntensity(false, false, 0);
     this.syncVisual(0);
   }
 
@@ -294,7 +296,9 @@ export class VehicleController {
       steerSmoothed: this.smoothedSteer,
       accelLoad: this.bodyPitch,
       driftFactor: this.driftFactor,
+      brakeHeat: this.brakeHeat,
       inPuddle: this.inPuddle,
+      throttle: this.currentThrottle,
     };
   }
 

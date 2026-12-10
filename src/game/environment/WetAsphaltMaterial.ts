@@ -24,7 +24,7 @@ function loadAsphalt033Textures(maxAnisotropy: number) {
     const tex = loader.load(url);
     tex.wrapS = THREE.RepeatWrapping;
     tex.wrapT = THREE.RepeatWrapping;
-    tex.repeat.set(3, 106);
+    tex.repeat.set(3, 180);
     tex.anisotropy = maxAnisotropy;
     tex.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
     return tex;
@@ -39,11 +39,11 @@ function loadAsphalt033Textures(maxAnisotropy: number) {
 }
 
 /**
- * Creates a physically calibrated wet-asphalt PBR material combining:
- * - Real 2K photogrammetry Asphalt033 albedo, normal, roughness & AO maps
- * - World-space FBM puddle & tire-track wear modulation (seamless across origin rebases)
+ * Physically calibrated wet-asphalt shader combining:
+ * - Real 2K photogrammetry Asphalt033 maps
+ * - Origin-rebase-invariant world-space FBM puddle masks & tire-track wear
+ * - Deep obsidian wet base (never pale grey washout) with rich neon/cobalt puddle reflections
  * - Animated raindrop ripple normals inside standing puddles
- * - Selective planar reflection buffer sampled at grazing angles & inside puddles with neon pop
  */
 export function createWetAsphaltSystem(
   renderer: THREE.WebGLRenderer,
@@ -80,13 +80,13 @@ export function createWetAsphaltSystem(
   );
 
   let reflectionEnabled = true;
-  let reflectionStrength = 0.74;
+  let reflectionStrength = 0.72;
 
   const uniforms = {
     uReflectionMap: { value: renderTarget.texture },
     uTextureMatrix: { value: textureMatrix },
     uTime: { value: 0 },
-    uRainIntensity: { value: 0.75 },
+    uRainIntensity: { value: 0.78 },
     uReflectionStrength: { value: reflectionStrength },
     uWorldOffsetZ: { value: 0 },
   };
@@ -95,12 +95,12 @@ export function createWetAsphaltSystem(
     color: 0x0c1016,
     map,
     normalMap,
-    normalScale: new THREE.Vector2(1.25, 1.25),
+    normalScale: new THREE.Vector2(1.22, 1.22),
     roughnessMap,
     aoMap,
-    aoMapIntensity: 0.86,
+    aoMapIntensity: 0.85,
     roughness: 0.82,
-    metalness: 0.05,
+    metalness: 0.04,
     envMapIntensity: 0.28,
   });
 
@@ -162,18 +162,16 @@ export function createWetAsphaltSystem(
         return v;
       }
 
-      // Organic puddle accumulation mask: active wheel ruts stay damp while curb & shoulder troughs pool water
       float computePuddleMask(vec2 xz) {
         float n = fbmPuddle(xz * vec2(0.11, 0.065));
         float detail = valueNoise(xz * 0.45);
         float trackA = exp(-pow((abs(xz.x) - 2.1) * 1.15, 2.0));
         float trackB = exp(-pow((abs(xz.x) - 5.2) * 1.15, 2.0));
-        float curbPool = smoothstep(5.4, 8.6, abs(xz.x)) * 0.16;
+        float curbPool = smoothstep(5.5, 8.6, abs(xz.x)) * 0.16;
         float wetness = n + detail * 0.16 + curbPool - (trackA + trackB) * 0.15;
-        return smoothstep(0.49, 0.72, wetness);
+        return smoothstep(0.50, 0.72, wetness);
       }
 
-      // Concentric expanding raindrop ripples inside puddles
       vec2 computeRainRipples(vec2 xz, float time, float intensity) {
         if (intensity <= 0.01) return vec2(0.0);
         vec2 grid = xz * 2.6;
@@ -185,7 +183,7 @@ export function createWetAsphaltSystem(
         float dist = length(d) + 0.0001;
         float ring = sin((dist - phase * 0.48) * 36.0) * exp(-dist * 7.5) * (1.0 - phase);
         float mask = smoothstep(0.45, 0.0, dist);
-        return (d / dist) * ring * mask * intensity * 0.048;
+        return (d / dist) * ring * mask * intensity * 0.045;
       }
     `;
 
@@ -195,9 +193,9 @@ export function createWetAsphaltSystem(
       '#include <color_fragment>',
       `
       #include <color_fragment>
-      vec2 stableXz = vec2(vAsphaltWorldPos.x, vAsphaltWorldPos.z + uWorldOffsetZ);
-      float wetColorMask = computePuddleMask(stableXz);
-      float laneRut = exp(-pow((abs(stableXz.x) - 2.1) * 1.2, 2.0)) * 0.20;
+      vec2 worldXZ = vec2(vAsphaltWorldPos.x, vAsphaltWorldPos.z + uWorldOffsetZ);
+      float wetColorMask = computePuddleMask(worldXZ);
+      float laneRut = exp(-pow((abs(worldXZ.x) - 2.1) * 1.2, 2.0)) * 0.16;
       diffuseColor.rgb *= (1.0 - laneRut) * mix(0.84, 0.30, wetColorMask);
       `,
     );
@@ -206,11 +204,11 @@ export function createWetAsphaltSystem(
       '#include <roughnessmap_fragment>',
       `
       #include <roughnessmap_fragment>
-      vec2 stableRoughXz = vec2(vAsphaltWorldPos.x, vAsphaltWorldPos.z + uWorldOffsetZ);
-      float puddleMask = computePuddleMask(stableRoughXz);
-      float dampNoise = valueNoise(stableRoughXz * 0.35);
-      float dampRoughness = mix(roughnessFactor * 0.86, 0.46, 0.4 + dampNoise * 0.35);
-      roughnessFactor = clamp(mix(dampRoughness, 0.075, puddleMask), 0.075, 0.90);
+      vec2 worldXZRough = vec2(vAsphaltWorldPos.x, vAsphaltWorldPos.z + uWorldOffsetZ);
+      float puddleMask = computePuddleMask(worldXZRough);
+      float dampNoise = valueNoise(worldXZRough * 0.35);
+      float dampRoughness = mix(roughnessFactor * 0.92, 0.46, 0.40 + dampNoise * 0.35);
+      roughnessFactor = clamp(mix(dampRoughness, 0.085, puddleMask), 0.085, 0.90);
       `,
     );
 
@@ -218,11 +216,11 @@ export function createWetAsphaltSystem(
       '#include <normal_fragment_maps>',
       `
       #include <normal_fragment_maps>
-      vec2 stableNormXz = vec2(vAsphaltWorldPos.x, vAsphaltWorldPos.z + uWorldOffsetZ);
-      vec2 ripple = computeRainRipples(stableNormXz, uTime, uRainIntensity) * puddleMask;
+      vec2 worldXZNorm = vec2(vAsphaltWorldPos.x, vAsphaltWorldPos.z + uWorldOffsetZ);
+      vec2 ripple = computeRainRipples(worldXZNorm, uTime, uRainIntensity) * puddleMask;
       vec3 upView = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
       vec3 rippleView = (viewMatrix * vec4(ripple.x, 0.0, ripple.y, 0.0)).xyz;
-      normal = normalize(mix(normal, upView, puddleMask * 0.84) + rippleView);
+      normal = normalize(mix(normal, upView, puddleMask * 0.80) + rippleView);
       `,
     );
 
@@ -230,18 +228,16 @@ export function createWetAsphaltSystem(
       '#include <tonemapping_fragment>',
       `
       if (uReflectionStrength > 0.001 && vReflCoord.w > 0.0) {
-        vec2 stableReflXz = vec2(vAsphaltWorldPos.x, vAsphaltWorldPos.z + uWorldOffsetZ);
+        vec2 worldXZRefl = vec2(vAsphaltWorldPos.x, vAsphaltWorldPos.z + uWorldOffsetZ);
         vec2 reflUv = vReflCoord.xy / max(vReflCoord.w, 0.0001);
-        vec2 rippleDistort = computeRainRipples(stableReflXz, uTime, uRainIntensity);
-        float microScatter = (valueNoise(stableReflXz * 4.2) - 0.5) * (1.0 - puddleMask) * 0.022;
-        vec2 sampleUv = clamp(reflUv + rippleDistort * 0.44 + vec2(microScatter, microScatter * 1.8), 0.002, 0.998);
+        vec2 rippleDistort = computeRainRipples(worldXZRefl, uTime, uRainIntensity);
+        float microScatter = (valueNoise(worldXZRefl * 4.2) - 0.5) * (1.0 - puddleMask) * 0.022;
+        vec2 sampleUv = clamp(reflUv + rippleDistort * 0.42 + vec2(microScatter, microScatter * 1.8), 0.002, 0.998);
         vec3 planarRefl = texture2D(uReflectionMap, sampleUv).rgb;
-        float reflLum = dot(planarRefl, vec3(0.299, 0.587, 0.114));
-        planarRefl = pow(max(vec3(0.0), mix(vec3(reflLum), planarRefl, 1.38)), vec3(1.14)) * 1.12;
 
         vec3 viewDirW = normalize(cameraPosition - vAsphaltWorldPos);
         float fresnel = pow(1.0 - clamp(dot(viewDirW, vec3(0.0, 1.0, 0.0)), 0.0, 1.0), 2.2);
-        float reflWeight = mix(0.03 * fresnel, mix(0.30, 0.98, fresnel), puddleMask);
+        float reflWeight = mix(0.055 * fresnel, mix(0.32, 0.92, fresnel), puddleMask);
         gl_FragColor.rgb += planarRefl * reflWeight * uReflectionStrength;
       }
       #include <tonemapping_fragment>
@@ -333,7 +329,7 @@ export function createWetAsphaltSystem(
         renderTarget.setSize(w, h);
       }
     },
-    setReflectionEnabled(enabled, strength = 0.74) {
+    setReflectionEnabled(enabled, strength = 0.72) {
       reflectionEnabled = enabled;
       reflectionStrength = enabled ? strength : 0;
       uniforms.uReflectionStrength.value = reflectionStrength;

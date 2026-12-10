@@ -45,6 +45,12 @@ export class ChaseCamera {
     this.initialized = true;
   }
 
+  public rebase(deltaZ: number): void {
+    this.currentPos.z += deltaZ;
+    this.currentLook.z += deltaZ;
+    this.camera.position.z += deltaZ;
+  }
+
   public updateTitleShowcase(target: THREE.Object3D, dt: number): void {
     this.titleOrbitAngle -= dt * 0.08;
     const radius = 5.1;
@@ -209,11 +215,5 @@ export class ChaseCamera {
     }
 
     this.camera.lookAt(this.currentLook);
-  }
-
-  public rebase(deltaZ: number): void {
-    this.currentPos.z += deltaZ;
-    this.currentLook.z += deltaZ;
-    this.camera.position.z += deltaZ;
   }
 }

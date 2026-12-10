@@ -34,7 +34,7 @@ function MainGameApp() {
   const setSettingsOpen = useGameStore((s) => s.setSettingsOpen);
 
   useEffect(() => {
-    radioController.initAuthListener();
+    radioController.init();
     const mount = canvasMountRef.current;
     if (!mount) return;
 

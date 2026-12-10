@@ -13,14 +13,23 @@ export interface PlatformDetectionEnvironment {
 export function detectRecommendedPlatform(
   env?: Partial<PlatformDetectionEnvironment>,
 ): InputPlatform {
+  const isNativeAndroid =
+    env === undefined &&
+    typeof window !== 'undefined' &&
+    Boolean(
+      (window as Window & { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor
+        ?.isNativePlatform?.(),
+    );
+
   const hasTouch =
     env?.hasTouch ??
-    (typeof navigator !== 'undefined' && (navigator.maxTouchPoints ?? 0) > 0);
+    (isNativeAndroid || (typeof navigator !== 'undefined' && (navigator.maxTouchPoints ?? 0) > 0));
   const coarsePointer =
     env?.coarsePointer ??
-    (typeof window !== 'undefined' &&
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(pointer: coarse)').matches);
+    (isNativeAndroid ||
+      (typeof window !== 'undefined' &&
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(pointer: coarse)').matches));
   const viewportWidth =
     env?.viewportWidth ?? (typeof window !== 'undefined' ? window.innerWidth : 1440);
   const connectedGamepadCount =
@@ -74,6 +83,7 @@ export interface StoredPreferences {
   windshieldWipers: boolean;
   radioPower: boolean;
   radioVolume: number;
+  audioEnabled: boolean;
   carAudioVolume: number;
   keyboardBindings: KeyboardBindings;
   gamepadBindings: GamepadBindings;
@@ -89,6 +99,11 @@ export function clampSensitivity(value: number): number {
 export function clampDeadzone(value: number): number {
   if (!Number.isFinite(value)) return 0.1;
   return Math.min(0.3, Math.max(0.03, value));
+}
+
+export function clampVolumePercent(value: number, fallback: number): number {
+  if (!Number.isFinite(value)) return fallback;
+  return Math.min(100, Math.max(0, Math.round(value)));
 }
 
 export function loadStoredPreferences(
@@ -110,6 +125,11 @@ export function loadStoredPreferences(
       gamepadDeadzone: clampDeadzone(parsed.gamepadDeadzone ?? defaults.gamepadDeadzone),
       gamepadSensitivity: clampSensitivity(
         parsed.gamepadSensitivity ?? defaults.gamepadSensitivity,
+      ),
+      radioVolume: clampVolumePercent(parsed.radioVolume ?? defaults.radioVolume, defaults.radioVolume),
+      carAudioVolume: clampVolumePercent(
+        parsed.carAudioVolume ?? defaults.carAudioVolume,
+        defaults.carAudioVolume,
       ),
       keyboardBindings: {
         ...defaults.keyboardBindings,

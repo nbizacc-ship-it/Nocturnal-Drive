@@ -314,6 +314,16 @@ export const SettingsPanel: FC<SettingsPanelProps> = ({
 
               <div className="space-y-3 pt-1">
                 <label className="flex items-center justify-between gap-4 cursor-pointer">
+                  <span className="text-sm text-[#cbd5e1]">Engine & Storm Sound Effects</span>
+                  <input
+                    type="checkbox"
+                    checked={settings.audioEnabled}
+                    onChange={(e) => updateSettings({ audioEnabled: e.target.checked })}
+                    className="w-4 h-4 accent-[#c51d35] cursor-pointer"
+                  />
+                </label>
+
+                <label className="flex items-center justify-between gap-4 cursor-pointer">
                   <span className="text-sm text-[#cbd5e1]">Hood Windshield Wipers</span>
                   <input
                     type="checkbox"

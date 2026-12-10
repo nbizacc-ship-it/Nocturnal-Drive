@@ -4,7 +4,6 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { QUALITY_PROFILES, type QualityPreset } from '../config';
-
 import {
   readInitialHardwareCapabilities,
   type HardwareCapabilities,
@@ -31,7 +30,6 @@ function buildNocturnalEnvScene(): { envScene: THREE.Scene; dispose: () => void 
 
   const disposables: Array<{ dispose: () => void }> = [];
 
-  // Storm zenith-to-horizon vertical gradient dome for glass & clearcoat reflections
   const domeGeo = new THREE.SphereGeometry(40, 20, 14);
   const domeMat = new THREE.ShaderMaterial({
     side: THREE.BackSide,
@@ -46,9 +44,9 @@ function buildNocturnalEnvScene(): { envScene: THREE.Scene; dispose: () => void 
       varying vec3 vPos;
       void main() {
         float y = clamp(vPos.y, 0.0, 1.0);
-        vec3 zenith = vec3(0.035, 0.06, 0.11);
-        vec3 midCloud = vec3(0.09, 0.12, 0.18);
-        vec3 horizonGlow = vec3(0.28, 0.21, 0.14);
+        vec3 zenith = vec3(0.025, 0.048, 0.095);
+        vec3 midCloud = vec3(0.08, 0.11, 0.17);
+        vec3 horizonGlow = vec3(0.28, 0.18, 0.11);
         vec3 col = mix(horizonGlow, midCloud, smoothstep(0.0, 0.26, y));
         col = mix(col, zenith, smoothstep(0.22, 0.85, y));
         gl_FragColor = vec4(col, 1.0);
@@ -58,14 +56,13 @@ function buildNocturnalEnvScene(): { envScene: THREE.Scene; dispose: () => void 
   envScene.add(new THREE.Mesh(domeGeo, domeMat));
   disposables.push(domeGeo, domeMat);
 
-  // Colored commercial neon + streetlamp strips for crisp clearcoat & glass reflections
   const stripGeo = new THREE.PlaneGeometry(1.6, 26);
   const mats = [
-    new THREE.MeshBasicMaterial({ color: 0xf59e0b, side: THREE.DoubleSide }), // Sodium amber
-    new THREE.MeshBasicMaterial({ color: 0x3b82f6, side: THREE.DoubleSide }), // Cobalt blue
-    new THREE.MeshBasicMaterial({ color: 0x22c55e, side: THREE.DoubleSide }), // Emerald neon
-    new THREE.MeshBasicMaterial({ color: 0xef4444, side: THREE.DoubleSide }), // Crimson neon
-    new THREE.MeshBasicMaterial({ color: 0x7ba4d9, side: THREE.DoubleSide }), // Cold cloud break
+    new THREE.MeshBasicMaterial({ color: 0xf59e0b, side: THREE.DoubleSide }),
+    new THREE.MeshBasicMaterial({ color: 0x3b82f6, side: THREE.DoubleSide }),
+    new THREE.MeshBasicMaterial({ color: 0xe11d48, side: THREE.DoubleSide }),
+    new THREE.MeshBasicMaterial({ color: 0x06b6d4, side: THREE.DoubleSide }),
+    new THREE.MeshBasicMaterial({ color: 0x7ba4d9, side: THREE.DoubleSide }),
   ];
   disposables.push(stripGeo, ...mats);
 
@@ -117,7 +114,7 @@ export function createScene(
   let currentQuality: QualityPreset = initialQuality;
 
   const scene = new THREE.Scene();
-  const fogColor = new THREE.Color('#070b12');
+  const fogColor = new THREE.Color('#060a11');
   scene.background = fogColor;
   const fog = new THREE.FogExp2(fogColor, QUALITY_PROFILES[initialQuality].fogDensity);
   scene.fog = fog;
@@ -146,7 +143,6 @@ export function createScene(
   container.innerHTML = '';
   container.appendChild(renderer.domElement);
 
-  // Multi-hue nocturnal storm environment reflections for automotive clearcoat
   const pmremGenerator = new THREE.PMREMGenerator(renderer);
   const { envScene, dispose: disposeEnvScene } = buildNocturnalEnvScene();
   const envTarget = pmremGenerator.fromScene(envScene, 0.04);
@@ -154,13 +150,12 @@ export function createScene(
   disposeEnvScene();
   pmremGenerator.dispose();
 
-  // Nocturnal atmospheric lighting rig (moody storm sky + subtle warm city rim)
-  scene.environmentIntensity = isSoftwareGl ? 0.36 : 0.34;
-  const hemiLight = new THREE.HemisphereLight(0x45618c, 0x05080f, 0.24);
+  scene.environmentIntensity = isSoftwareGl ? 0.34 : 0.32;
+  const hemiLight = new THREE.HemisphereLight(0x45618c, 0x05080f, 0.22);
   hemiLight.position.set(0, 50, 0);
   scene.add(hemiLight);
 
-  const moonLight = new THREE.DirectionalLight(0x6e94cc, 0.42);
+  const moonLight = new THREE.DirectionalLight(0x7aa0d6, 0.54);
   moonLight.position.set(-28, 46, 22);
   moonLight.shadow.bias = -0.0005;
   moonLight.shadow.normalBias = 0.025;
@@ -174,19 +169,17 @@ export function createScene(
   scene.add(moonLight);
   scene.add(moonLight.target);
 
-  // Subtle warm bruised-city rim light for sculpted haunch & concrete edge highlights
-  const rimLight = new THREE.DirectionalLight(0xc88246, 0.26);
+  const rimLight = new THREE.DirectionalLight(0xc88246, 0.24);
   rimLight.position.set(22, 14, -30);
   scene.add(rimLight);
 
-  // Selective HDR Post-Processing Composer (high threshold = only LEDs/bulbs/neon bloom)
   const composerTarget = new THREE.WebGLRenderTarget(width, height, {
     type: THREE.HalfFloatType,
     samples: 0,
   });
   const composer = new EffectComposer(renderer, composerTarget);
   const renderPass = new RenderPass(scene, camera);
-  const bloomPass = new UnrealBloomPass(new THREE.Vector2(width, height), 0.36, 0.44, 0.94);
+  const bloomPass = new UnrealBloomPass(new THREE.Vector2(width, height), 0.34, 0.42, 1.05);
   const outputPass = new OutputPass();
   composer.addPass(renderPass);
   composer.addPass(bloomPass);
@@ -194,6 +187,15 @@ export function createScene(
 
   let useComposer = false;
   let fallbackEnvDisposed = false;
+  let initialized = false;
+
+  const renderFrame = () => {
+    if (useComposer) {
+      composer.render();
+    } else {
+      renderer.render(scene, camera);
+    }
+  };
 
   const updateSize = () => {
     const profile = QUALITY_PROFILES[currentQuality];
@@ -210,10 +212,9 @@ export function createScene(
     composer.setPixelRatio(pr);
     composer.setSize(w, h);
     bloomPass.resolution.set(w * 0.5, h * 0.5);
-    if (useComposer) {
-      composer.render();
-    } else {
-      renderer.render(scene, camera);
+
+    if (initialized) {
+      renderFrame();
     }
   };
 
@@ -245,6 +246,7 @@ export function createScene(
   };
 
   applyQuality(initialQuality);
+  initialized = true;
 
   const hardwareCapabilities = readInitialHardwareCapabilities(renderer, isSoftwareGl);
 
@@ -272,7 +274,7 @@ export function createScene(
     },
     applyNightEnvironment(envMap: THREE.Texture) {
       scene.environment = envMap;
-      scene.environmentIntensity = isSoftwareGl ? 0.36 : 0.34;
+      scene.environmentIntensity = isSoftwareGl ? 0.34 : 0.32;
       if (!fallbackEnvDisposed) {
         envTarget.dispose();
         fallbackEnvDisposed = true;
@@ -284,13 +286,7 @@ export function createScene(
       moonLight.target.position.set(x, 0, z - 10);
       moonLight.target.updateMatrixWorld();
     },
-    renderFrame() {
-      if (useComposer) {
-        composer.render();
-      } else {
-        renderer.render(scene, camera);
-      }
-    },
+    renderFrame,
     dispose() {
       observer.disconnect();
       renderer.domElement.removeEventListener('webglcontextlost', handleContextLost);

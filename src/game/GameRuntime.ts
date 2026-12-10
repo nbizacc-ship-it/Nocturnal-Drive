@@ -5,13 +5,14 @@ import {
   getNextCameraMode,
   QUALITY_PROFILES,
   ROAD_CONFIG,
+  VEHICLE_CONFIG,
   type CameraMode,
   type QualityPreset,
 } from './config';
-import { formatCircuitTelemetry } from './environment/WorldCircuit';
+import { computeCircuitProgress } from './environment/WorldCircuit';
 import {
-  buildStreamingMetropolitanWorld,
-  type StreamingWorldEnvironment,
+  createWorldStreamer,
+  type WorldStreamer,
 } from './environment/WorldStreamer';
 import { InputManager } from './input/InputManager';
 import type { InputPlatform } from './input/InputProfile';
@@ -27,7 +28,7 @@ import {
 } from './stateMachine';
 import { TrafficManager } from './traffic/TrafficManager';
 import { ChaseCamera } from './vehicle/ChaseCamera';
-import { SkidMarksSystem } from './vehicle/SkidMarksSystem';
+import { createSkidMarksSystem, type SkidMarksSystem } from './vehicle/SkidMarksSystem';
 import { VehicleController } from './vehicle/VehicleController';
 import { createWeatherSystem, type WeatherSystem } from './weather/WeatherSystem';
 
@@ -37,7 +38,7 @@ export class GameRuntime {
   private sceneCtx: SceneContext | null = null;
   private assets: LoadedGameAssets | null = null;
   private physicsCtx: PhysicsWorldContext | null = null;
-  private streetEnv: StreamingWorldEnvironment | null = null;
+  private streetEnv: WorldStreamer | null = null;
   private weather: WeatherSystem | null = null;
   private vehicle: VehicleController | null = null;
   private traffic: TrafficManager | null = null;
@@ -138,17 +139,25 @@ export class GameRuntime {
       // Apply authentic nighttime urban HDRI PMREM (modern_buildings_night_2k.hdr)
       this.sceneCtx.applyNightEnvironment(assets.nightHdriEnvMap);
 
-      this.streetEnv = buildStreamingMetropolitanWorld(
+      this.streetEnv = createWorldStreamer(
         this.sceneCtx.scene,
         this.sceneCtx.renderer,
-        this.physicsCtx.RAPIER,
-        this.physicsCtx.world,
         assets,
+        this.physicsCtx.world,
+        this.physicsCtx.RAPIER,
         this.sceneCtx.isSoftwareGl,
       );
       this.applyStreetReflectionProfile(store.settings.quality);
 
-      this.weather = createWeatherSystem(this.sceneCtx.scene, this.sceneCtx.isSoftwareGl);
+      this.weather = createWeatherSystem(
+        this.sceneCtx.scene,
+        this.sceneCtx.isSoftwareGl,
+        (intensity) => {
+          if (useGameStore.getState().phase === 'playing') {
+            this.audio?.triggerThunder(Math.max(0.35, intensity));
+          }
+        },
+      );
       this.vehicle = new VehicleController(
         this.physicsCtx.RAPIER,
         this.physicsCtx.world,
@@ -162,7 +171,7 @@ export class GameRuntime {
         this.sceneCtx.scene,
         assets,
       );
-      this.skidMarks = new SkidMarksSystem(this.sceneCtx.scene);
+      this.skidMarks = createSkidMarksSystem(this.sceneCtx.scene);
       this.audio = new NightDriveAudio();
       this.chaseCam = new ChaseCamera(this.sceneCtx.camera);
 
@@ -250,10 +259,25 @@ export class GameRuntime {
   public start(): void {
     if (!this.vehicle || !this.chaseCam) return;
     this.input?.clear();
+    const { settings } = useGameStore.getState();
     useGameStore.getState().setSettingsOpen(false);
     this.chaseCam.snapToChase(this.vehicle.visual.root);
-    this.audio?.unlockAndStart();
-    radioController.onEnterDrive();
+    this.audio?.unlock();
+    this.audio?.setEnabled(settings.audioEnabled);
+    this.audio?.setVolume(settings.carAudioVolume / 100);
+    void radioController.startOnDriveEntry();
+    if (settings.platform === 'phone' && typeof document !== 'undefined') {
+      const rootEl = document.documentElement;
+      if (!document.fullscreenElement && typeof rootEl.requestFullscreen === 'function') {
+        void rootEl.requestFullscreen().catch(() => {});
+      }
+      const orientation = (
+        screen as Screen & { orientation?: { lock?: (mode: string) => Promise<void> } }
+      ).orientation;
+      if (orientation && typeof orientation.lock === 'function') {
+        void orientation.lock('landscape').catch(() => {});
+      }
+    }
     this.setPhase('playing');
   }
 
@@ -261,27 +285,30 @@ export class GameRuntime {
     const { phase, settings } = useGameStore.getState();
     if (phase !== 'playing') return;
     this.input?.clear();
-    this.audio?.update({
-      speedMs: 0,
-      throttle: 0,
-      slipRatio: 0,
-      inPuddle: false,
-      rainIntensity: settings.rainIntensity,
-      interiorCam: settings.cameraMode === 'hood',
-      volume: settings.carAudioVolume / 100,
-      paused: true,
-    });
+    this.audio?.update(
+      {
+        speedMs: 0,
+        throttle: 0,
+        driftFactor: 0,
+        inPuddle: false,
+        isPaused: true,
+      },
+      settings.rainIntensity,
+      settings.cameraMode,
+    );
     this.setPhase('paused');
   }
 
   public resume(): void {
-    const { phase } = useGameStore.getState();
+    const { phase, settings } = useGameStore.getState();
     if (phase !== 'paused') return;
     this.input?.clear();
     useGameStore.getState().setSettingsOpen(false);
     this.lastTime = performance.now();
     this.accumulator = 0;
-    this.audio?.unlockAndStart();
+    this.audio?.unlock();
+    this.audio?.setEnabled(settings.audioEnabled);
+    this.audio?.setVolume(settings.carAudioVolume / 100);
     this.setPhase('playing');
   }
 
@@ -289,20 +316,21 @@ export class GameRuntime {
     this.input?.clear();
     useGameStore.getState().setSettingsOpen(false);
     const { settings } = useGameStore.getState();
-    this.audio?.update({
-      speedMs: 0,
-      throttle: 0,
-      slipRatio: 0,
-      inPuddle: false,
-      rainIntensity: settings.rainIntensity,
-      interiorCam: false,
-      volume: settings.carAudioVolume / 100,
-      paused: true,
-    });
+    this.audio?.update(
+      {
+        speedMs: 0,
+        throttle: 0,
+        driftFactor: 0,
+        inPuddle: false,
+        isPaused: true,
+      },
+      settings.rainIntensity,
+      settings.cameraMode,
+    );
     this.vehicle?.reset();
     this.streetEnv?.reset();
     this.skidMarks?.reset();
-    this.physicsCtx?.rebaseGround(0);
+    this.physicsCtx?.syncGroundToZ(VEHICLE_CONFIG.spawnPosition.z);
     this.envUpdateCounter = 0;
     this.setPhase('title');
   }
@@ -312,7 +340,7 @@ export class GameRuntime {
     this.vehicle.reset();
     this.streetEnv?.reset();
     this.skidMarks?.reset();
-    this.physicsCtx?.rebaseGround(0);
+    this.physicsCtx?.syncGroundToZ(VEHICLE_CONFIG.spawnPosition.z);
     this.chaseCam.snapToChase(this.vehicle.visual.root);
     this.envUpdateCounter = 0;
     this.emitHud(performance.now(), true);
@@ -403,14 +431,14 @@ export class GameRuntime {
         } else {
           gl.deleteSync(sync);
           this.isSoftwareTimeout = true;
-          this.frameId = window.setTimeout(cb, 48);
+          this.frameId = window.setTimeout(cb, 150);
         }
       };
       this.isSoftwareTimeout = true;
       this.frameId = window.setTimeout(poll, 10);
     } else {
       this.isSoftwareTimeout = true;
-      this.frameId = window.setTimeout(cb, 48);
+      this.frameId = window.setTimeout(cb, 150);
     }
   }
 
@@ -475,8 +503,14 @@ export class GameRuntime {
 
       while (this.accumulator >= FIXED_DT) {
         const heroPos = this.vehicle.getPosition();
+        this.physicsCtx.syncGroundToZ(heroPos.z);
         this.traffic?.update(heroPos.x, heroPos.z, FIXED_DT);
-        this.vehicle.stepPhysics(drivingInput, FIXED_DT, settings.rainIntensity);
+        this.vehicle.stepPhysics(
+          drivingInput,
+          FIXED_DT,
+          settings.rainIntensity,
+          this.streetEnv?.getWorldOriginZ() ?? 0,
+        );
         this.physicsCtx.world.step();
         this.accumulator -= FIXED_DT;
       }
@@ -498,19 +532,21 @@ export class GameRuntime {
         telemetry.speedMs,
         telemetry.driftFactor,
         telemetry.isBraking,
-        frameDt,
       );
 
-      this.audio?.update({
-        speedMs: telemetry.speedMs,
-        throttle: drivingInput.throttle,
-        slipRatio: telemetry.driftFactor,
-        inPuddle: telemetry.inPuddle,
-        rainIntensity: settings.rainIntensity,
-        interiorCam: settings.cameraMode === 'hood',
-        volume: settings.carAudioVolume / 100,
-        paused: false,
-      });
+      this.audio?.setEnabled(settings.audioEnabled);
+      this.audio?.setVolume(settings.carAudioVolume / 100);
+      this.audio?.update(
+        {
+          speedMs: telemetry.speedMs,
+          throttle: drivingInput.throttle,
+          driftFactor: telemetry.driftFactor,
+          inPuddle: telemetry.inPuddle,
+          isPaused: false,
+        },
+        settings.rainIntensity,
+        settings.cameraMode,
+      );
 
       this.chaseCam.updateDriving(
         this.vehicle.visual.root,
@@ -550,9 +586,6 @@ export class GameRuntime {
     );
 
     const flash = this.weather?.getLightningFlash() ?? 0;
-    if (currentPhase === 'playing' && flash > 0.65 && this.prevLightningFlash <= 0.65) {
-      this.audio?.triggerThunder(520);
-    }
     this.prevLightningFlash = flash;
 
     if (!this.sceneCtx.isSoftwareGl) {
@@ -603,13 +636,14 @@ export class GameRuntime {
   }
 
   private rebaseAll(deltaZ: number): void {
-    this.physicsCtx?.rebaseGround(0);
     this.vehicle?.rebase(deltaZ);
     this.streetEnv?.rebase(deltaZ);
     this.traffic?.rebase(deltaZ);
     this.weather?.rebase(deltaZ);
     this.skidMarks?.rebase(deltaZ);
     this.chaseCam?.rebase(deltaZ);
+    const rebasedPos = this.vehicle?.getPosition();
+    this.physicsCtx?.syncGroundToZ(rebasedPos?.z ?? 0);
   }
 
   private emitHud(now: number, force: boolean): void {
@@ -619,9 +653,12 @@ export class GameRuntime {
 
     const t = this.vehicle.getTelemetry();
     const pos = this.vehicle.getPosition();
-    const { circuitKm } = formatCircuitTelemetry(t.distanceMeters);
-    const districtLabel =
-      this.streetEnv?.getCurrentDistrictLabel(pos.z) ?? 'MIDTOWN NEON CORRIDOR';
+    const worldOriginZ = this.streetEnv?.getWorldOriginZ() ?? 0;
+    const { circuitKm, districtLabel } = computeCircuitProgress(
+      t.distanceMeters,
+      pos.z,
+      worldOriginZ,
+    );
     const driftRounded = Math.round(t.driftFactor * 100) / 100;
 
     const prev = useGameStore.getState().hud;

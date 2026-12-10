@@ -69,7 +69,7 @@ export const MinimalHud: FC<MinimalHudProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-10 pointer-events-none flex flex-col justify-between p-3.5 sm:p-4 md:p-7"
+      className="fixed inset-0 z-10 pointer-events-none flex flex-col justify-between pt-[max(0.875rem,env(safe-area-inset-top))] pb-[max(0.875rem,env(safe-area-inset-bottom))] pl-[max(0.875rem,env(safe-area-inset-left))] pr-[max(0.875rem,env(safe-area-inset-right))] sm:p-4 md:p-7"
       data-testid="hud-overlay"
     >
       {/* Top Bar: controller connection banner + utility bar (+ compact mobile telemetry beneath) */}

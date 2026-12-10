@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="108" fill="#070B12"/>
+  <rect x="24" y="24" width="464" height="464" rx="90" stroke="#182438" stroke-width="4"/>
+  <!-- Wet asphalt horizon glow -->
+  <path d="M56 340H456" stroke="#1E2D45" stroke-width="4" stroke-linecap="round"/>
+  <path d="M92 368H420" stroke="#162235" stroke-width="3" stroke-linecap="round"/>
+  <!-- Rain streaks -->
+  <path d="M126 112L104 166M208 94L188 144M314 98L294 148M396 116L374 170" stroke="#6488B8" stroke-opacity="0.45" stroke-width="5" stroke-linecap="round"/>
+  <!-- Hero coupe low-slung silhouette -->
+  <path d="M76 312L126 232C140 210 164 196 196 196H306C334 196 358 208 380 232L436 278L442 312H76Z" fill="#0E1726" stroke="#9CB8E8" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Windshield & cabin -->
+  <path d="M168 238L198 206H296L334 238H168Z" fill="#182A46"/>
+  <!-- Signature Crimson Tail Light & Reflection -->
+  <path d="M90 278H164" stroke="#E11D48" stroke-width="14" stroke-linecap="round"/>
+  <path d="M356 278H424" stroke="#D6E8FF" stroke-width="12" stroke-linecap="round"/>
+  <path d="M90 356H172" stroke="#E11D48" stroke-opacity="0.55" stroke-width="8" stroke-linecap="round"/>
+  <path d="M348 356H420" stroke="#7CC4FF" stroke-opacity="0.4" stroke-width="8" stroke-linecap="round"/>
+  <!-- Wheel arches -->
+  <circle cx="152" cy="312" r="34" fill="#070B12" stroke="#CBD5E1" stroke-width="7"/>
+  <circle cx="364" cy="312" r="34" fill="#070B12" stroke="#CBD5E1" stroke-width="7"/>
+</svg>
