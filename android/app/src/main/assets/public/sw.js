@@ -67,19 +67,20 @@ if (!self.define) {
     });
   };
 }
-define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
+define(['./workbox-7b16fee0'], (function (workbox) { 'use strict';
 
-  self.skipWaiting();
-  workbox.clientsClaim();
+  self.addEventListener('message', event => {
+    if (event.data && event.data.type === 'SKIP_WAITING') {
+      self.skipWaiting();
+    }
+  });
+
   /**
    * The precacheAndRoute() method efficiently caches and responds to
    * requests for URLs in the manifest.
    * See https://goo.gl/S9QRab
    */
   workbox.precacheAndRoute([{
-    "url": "registerSW.js",
-    "revision": "1872c500de691dce40960bb85481de07"
-  }, {
     "url": "pwa-maskable-512x512.png",
     "revision": "aa065ca451357dfda4893a55f0bd861d"
   }, {
@@ -90,7 +91,7 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
     "revision": "34f4ad84c0df8bbfe05dbc5b28e37853"
   }, {
     "url": "index.html",
-    "revision": "5600c8355cf4f311a3e0b319d327fca7"
+    "revision": "dd0a7e4bbc37722797c9f3ba9270d6e5"
   }, {
     "url": "icon.svg",
     "revision": "6b63e678b3450fca13d47fe137c6dcda"

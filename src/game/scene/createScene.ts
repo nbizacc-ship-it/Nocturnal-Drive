@@ -173,8 +173,13 @@ export function createScene(
   rimLight.position.set(22, 14, -30);
   scene.add(rimLight);
 
+  const gl = renderer.getContext();
+  const supportsHalfFloatFbo = Boolean(
+    gl.getExtension('EXT_color_buffer_half_float') || gl.getExtension('EXT_color_buffer_float'),
+  );
+
   const composerTarget = new THREE.WebGLRenderTarget(width, height, {
-    type: THREE.HalfFloatType,
+    type: supportsHalfFloatFbo ? THREE.HalfFloatType : THREE.UnsignedByteType,
     samples: 0,
   });
   const composer = new EffectComposer(renderer, composerTarget);
@@ -240,7 +245,7 @@ export function createScene(
       }
     }
 
-    useComposer = !isSoftwareGl && profile.bloomEnabled;
+    useComposer = !isSoftwareGl && supportsHalfFloatFbo && profile.bloomEnabled;
     bloomPass.strength = profile.bloomStrength;
     updateSize();
   };

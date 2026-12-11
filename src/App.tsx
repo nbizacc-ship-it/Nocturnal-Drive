@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { Component, type ErrorInfo, type ReactNode, useEffect, useRef } from 'react';
 import { radioController } from './audio/radioController';
 import { GameRuntime } from './game/GameRuntime';
 import { useGameStore } from './game/stateMachine';
@@ -11,6 +11,45 @@ import { TitleOverlay } from './ui/TitleOverlay';
 import { TouchControlsOverlay } from './ui/TouchControlsOverlay';
 import { WindshieldOverlay } from './ui/WindshieldOverlay';
 
+interface ErrorBoundaryState {
+  error: Error | null;
+}
+
+class AppErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryState> {
+  public state: ErrorBoundaryState = { error: null };
+
+  public static getDerivedStateFromError(error: Error): ErrorBoundaryState {
+    return { error };
+  }
+
+  public componentDidCatch(error: Error, info: ErrorInfo): void {
+    console.error('Nocturnal Asphalt UI error:', error, info);
+  }
+
+  public render(): ReactNode {
+    if (this.state.error) {
+      return (
+        <main className="fixed inset-0 flex items-center justify-center bg-[#070b12] p-6 text-[#f1f5f9]">
+          <div className="max-w-md rounded-lg border border-[#3b1c26] bg-[#0b1019] p-6">
+            <h1 className="font-display text-2xl font-bold">Unable to Start Game</h1>
+            <p className="mt-2 text-sm text-[#94a3b8]">
+              {this.state.error.message || 'An unexpected startup error occurred.'}
+            </p>
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="mt-5 cursor-pointer rounded bg-[#c51d35] px-4 py-2 text-sm font-semibold text-white hover:bg-[#dc2640]"
+            >
+              Reload
+            </button>
+          </div>
+        </main>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 export default function App() {
   const isAssetPreview =
     typeof window !== 'undefined' &&
@@ -20,7 +59,11 @@ export default function App() {
     return <AssetPreviewGallery />;
   }
 
-  return <MainGameApp />;
+  return (
+    <AppErrorBoundary>
+      <MainGameApp />
+    </AppErrorBoundary>
+  );
 }
 
 function MainGameApp() {
